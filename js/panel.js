@@ -808,7 +808,8 @@ async function ofrecerClinica() {
 async function darAccesoClinica(sesion) {
   let r = null;
   try { ({ data: r } = await client.rpc('dueno_aceptar_clinica_placa', { p_id: tagId, p_sesion: sesion })); } catch (e) {}
-  if (!r || r.estado !== 'ok') aviso('Tu placa quedó activada, pero no pudimos dar acceso a la clínica. Ella puede pedírtelo desde su portal.', 'error');
+  if (r && r.estado === 'ok') cargarClinicas();   // se ve al instante en Historial médico → Veterinarias
+  else aviso('Tu placa quedó activada, pero no pudimos dar acceso a la clínica. Ella puede pedírtelo desde su portal.', 'error');
 }
 
 // ---- Veterinarias del portal (veterinaria.html): la clínica pide atenderla; el dueño acepta, rechaza o quita el acceso ----
