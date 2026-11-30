@@ -250,7 +250,8 @@ function irATab(t) {
 const chip = (texto, clase = '') => `<span class="chip ${clase}">${texto}</span>`;
 function chipsEstado(m) {
   return (m.estado === 'sin_activar' ? chip('Sin activar', 'gris') : m.estado === 'antigua' ? chip('Antigua', 'ocre') : chip('Activa', 'verde'))
-    + (m.perdida ? chip('<i class="fa-solid fa-bullhorn"></i> Perdida', 'rojo') : '');
+    + (m.perdida ? chip('<i class="fa-solid fa-bullhorn"></i> Perdida', 'rojo') : '')
+    + (m.clinica ? chip(`<i class="fa-solid fa-hospital"></i> ${esc(m.clinica)}`, 'ocre') : '');
 }
 function itemMascota(m) {
   const sub = [m.owner, fmtTel(m.phone)].filter(Boolean).map(esc).join(' · ');
@@ -594,6 +595,22 @@ async function cargarRegistro() {
 
 // ---- Veterinarias del portal ----
 const ESTADO_VET = { pendiente: ['Por revisar', 'ocre'], aprobada: ['Aprobada', 'verde'], rechazada: ['Rechazada', 'gris'], suspendida: ['Suspendida', 'rojo'] };
+// Asigna (o libera) placas sin activar a una clínica aprobada; los códigos se escriben a mano o se pegan
+async function asignarPlacas(quitar) {
+  const ids = $('asig-ids').value.split(/[\s,]+/).map(s => s.trim().toUpperCase()).filter(Boolean);
+  const vet = quitar ? null : $('asig-vet').value;
+  if (!ids.length) return aviso('Escribe al menos un código de placa.', 'error');
+  if (!quitar && !vet) return aviso('Elige una clínica aprobada.', 'error');
+  let r;
+  try { r = await llamar('soporte_asignar_placas', { p_ids: ids, p_vet: vet }); } catch (e) { return aviso(e.message, 'error'); }
+  if (r.estado === 'clinica_invalida') return aviso('Esa clínica ya no está aprobada.', 'error');
+  const hecho = quitar ? 'liberadas' : 'asignadas';
+  aviso(r.asignadas < ids.length
+    ? `${r.asignadas} de ${ids.length} placa(s) ${hecho}. Las demás ya están activadas o no existen.`
+    : `Listo: ${r.asignadas} placa(s) ${hecho}.`, r.asignadas ? 'ok' : 'error');
+  if (r.asignadas) { $('asig-ids').value = ''; cargarPlacas(); }
+}
+
 async function cargarVets(soloContar) {
   const caja = $('lista-vets');
   if (!soloContar) caja.innerHTML = '<p class="intro"><i class="fa-solid fa-spinner fa-spin"></i> Cargando...</p>';
@@ -603,6 +620,10 @@ async function cargarVets(soloContar) {
   const lista = (r && r.veterinarias) || [], pend = lista.filter(v => v.estado === 'pendiente').length;
   $('vets-pendientes').textContent = pend;
   $('vets-pendientes').classList.toggle('hidden', !pend);
+  const aprobadas = lista.filter(v => v.estado === 'aprobada');
+  $('asig-vet').innerHTML = aprobadas.length
+    ? aprobadas.map(v => `<option value="${esc(v.id)}">${esc(v.nombre)}</option>`).join('')
+    : '<option value="">No hay clínicas aprobadas</option>';
   if (soloContar) return;
   const fila = (ico, t, v) => v ? `<div class="dato"><i class="fa-solid ${ico}"></i><span>${t}</span><b>${v}</b></div>` : '';
   caja.innerHTML = lista.length ? lista.map(v => {
@@ -618,6 +639,7 @@ async function cargarVets(soloContar) {
         ${fila('fa-envelope', 'Correo', esc(v.correo || ''))}
         ${fila('fa-calendar-plus', 'Se registró', esc(fmtDia(v.creada_en)))}
         ${fila('fa-paw', 'Pacientes', String(v.pacientes || 0))}
+        ${fila('fa-tags', 'Placas', `${v.placas_asignadas || 0} asignadas · ${v.placas_activadas || 0} activadas`)}
       </div>
       <div class="fila">${v.estado === 'aprobada'
         ? `<a class="btn btn-verde" href="${esc(waA(v.telefono, listo))}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> <span>Avisarle</span></a>
@@ -680,6 +702,8 @@ async function copiar(texto) {
 ondaAlTocar('.btn');
 const alEnviar = (id, accion) => $(id).addEventListener('submit', e => { e.preventDefault(); accion(); });
 alEnviar('paso-entrar', entrar);
+alEnviar('form-asignar', () => asignarPlacas(false));
+alClic('btn-desasignar', () => asignarPlacas(true));
 alEnviar('paso-crear', crearCuenta);
 alEnviar('paso-olvide', olvideClave);
 alEnviar('paso-mfa-alta', () => verificarMfa('mfa-alta-codigo', 'btn-mfa-alta'));
