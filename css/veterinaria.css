@@ -53,3 +53,4 @@
 #les-toca .item.toca { cursor: default; }
 #les-toca .item-der .btn { padding: 8px 12px; white-space: nowrap; }
 #les-toca .avisado { color: #0d6d3d; font-weight: 600; }
+#les-toca .item-txt small { white-space: normal; }   /* soporte.css corta los small con «…»; aquí la fecha es lo que importa */
