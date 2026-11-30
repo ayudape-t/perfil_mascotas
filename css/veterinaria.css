@@ -47,3 +47,9 @@
 .cuenta > summary::-webkit-details-marker { display: none; }
 .cuenta > summary i { color: var(--oxido); }
 .cuenta > form { padding-bottom: 12px; }
+
+/* «Les toca» */
+#les-toca h3 { margin-top: 0; }
+#les-toca .item.toca { cursor: default; }
+#les-toca .item-der .btn { padding: 8px 12px; white-space: nowrap; }
+#les-toca .avisado { color: #0d6d3d; font-weight: 600; }
