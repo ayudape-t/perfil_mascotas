@@ -1,5 +1,5 @@
-# Revisa cada cambio antes de que llegue a la página: que ningún script tenga errores de sintaxis
-# y que todos los archivos que piden las páginas existan. Si falla, GitHub avisa por correo.
+# Revisa cada cambio antes de que llegue a la página: que ningún script tenga errores de sintaxis,
+# que todos los archivos que piden las páginas existan y que ningún ícono falte en el paquete. Si falla, GitHub avisa por correo.
 name: Revisar cambios
 
 on:
@@ -17,3 +17,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 herramientas/revisar.py
+      # Las páginas cargan solo los íconos usados (vendor/iconos): uno nuevo sin regenerar el paquete se vería en blanco
+      - run: python3 herramientas/iconos.py --revisar
