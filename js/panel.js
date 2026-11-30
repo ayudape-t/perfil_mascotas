@@ -175,6 +175,7 @@ async function inicializar() {
     if (est !== 'sin_activar') { window.location.href = `index.html?id=${encodeURIComponent(tagId)}`; return; }
     // Placa nueva: solo lo necesario para activarla, en 3 pasos (lo del canal y los escaneos aparece después)
     esPlacaNueva = true;
+    ofrecerClinica();
     $('activation-box').classList.remove('hidden');
     $('form-title').innerText = 'Activar placa';
     $('form-subtitle').innerText = 'Ten a mano la tarjeta del empaque';
@@ -444,6 +445,7 @@ async function enviarDatos() {
     localStorage.setItem(`dueno_${tagId}`, '1');
   } catch (e) {}   // este dispositivo es del dueño (también al activar la placa)
   if (esNueva) { pinSesion = res.sesion || finalPin; savedPin = pinSesion; }
+  if (esNueva && $('input-clinica').checked) await darAccesoClinica(res.sesion);
   if (photoInput.files && photoInput.files[0]) { existingPhotoUrl = photoPublicUrl; photoInput.value = ''; }   // no se vuelve a subir
   cambiosSinGuardar = false;
   recordarMascota({ id: tagId, n: pet, f: photoPublicUrl, p: isLostState });   // su foto, nombre y alarma en «Mis mascotas»
@@ -793,6 +795,20 @@ async function generarCodigoVet() {
   const texto = `Código para registrar la consulta de mi mascota: ${data.codigo} (vence en 24 h). Ingresa aquí: ${link}`;
   $('vet-wa').href = 'https://wa.me/?text=' + encodeURIComponent(texto);
   res.classList.remove('hidden');
+}
+
+// ---- Placa entregada por una clínica: casilla opcional (desmarcada) para darle acceso al activar ----
+async function ofrecerClinica() {
+  let nombre = null;
+  try { ({ data: nombre } = await client.rpc('placa_clinica', { p_id: tagId })); } catch (e) {}
+  if (!nombre) return;
+  $('clinica-consent-txt').textContent = `Permitir que ${nombre} vea la ficha de mi mascota (con su historial médico y recetas), mi nombre y mis teléfonos, y me recuerde sus vacunas, desparasitación y citas por WhatsApp. Puedo quitarle el acceso cuando quiera desde mi panel.`;
+  $('clinica-consent').classList.remove('hidden');
+}
+async function darAccesoClinica(sesion) {
+  let r = null;
+  try { ({ data: r } = await client.rpc('dueno_aceptar_clinica_placa', { p_id: tagId, p_sesion: sesion })); } catch (e) {}
+  if (!r || r.estado !== 'ok') aviso('Tu placa quedó activada, pero no pudimos dar acceso a la clínica. Ella puede pedírtelo desde su portal.', 'error');
 }
 
 // ---- Veterinarias del portal (veterinaria.html): la clínica pide atenderla; el dueño acepta, rechaza o quita el acceso ----
