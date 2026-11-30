@@ -265,7 +265,7 @@ async function cargarLesToca() {
   const caja = $('les-toca');
   let items;
   try { items = ((await llamar('vet_les_toca')) || {}).items || []; } catch (e) { caja.classList.add('hidden'); return; }
-  caja.innerHTML = '<h3><i class="fa-solid fa-bell"></i> Les toca esta semana</h3>' + (items.length ? items.map(it => `
+  caja.innerHTML = '<h3><i class="fa-solid fa-calendar-check"></i> Les toca esta semana</h3>' + (items.length ? items.map(it => `
     <div class="item toca">
       ${fotoMini(it.photo, 'pac-foto')}
       <span class="item-txt"><b>${esc(it.pet || 'Mascota')}</b>
