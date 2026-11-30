@@ -229,6 +229,7 @@ function abrirPortal() {
   $('app').classList.remove('hidden');
   verLista();
   cargarPacientes();
+  cargarLesToca();
   if (pedirAlEntrar && !$('placa').value) $('placa').value = extraerPlaca(pedirAlEntrar);
 }
 
@@ -247,6 +248,35 @@ document.addEventListener('error', e => {
   if (img.tagName !== 'IMG' || !/pac-foto|ficha-foto/.test(img.className)) return;
   img.replaceWith(Object.assign(document.createElement('span'), { className: img.className + ' vacia', innerHTML: '<i class="fa-solid fa-paw"></i>' }));
 }, true);
+
+// ---- «Les toca»: vacunas, desparasitaciones y citas de los próximos 7 días o vencidas hace 30 días o menos ----
+const TIPO_TOCA = { vacuna: 'Vacuna', desparasitacion: 'Desparasitación' };
+function cuandoToca(fecha) {   // fecha AAAA-MM-DD; las dos se leen como medianoche UTC, así la resta da días exactos
+  const d = Math.round((Date.parse(fecha) - Date.parse(hoyLima())) / 864e5);
+  return d === 0 ? 'hoy' : d === 1 ? 'mañana' : d > 1 ? `en ${d} días` : d === -1 ? 'venció ayer' : `venció hace ${-d} días`;
+}
+function mensajeLesToca(it) {
+  const que = it.tipo === 'vacuna' ? 'su vacuna' : it.tipo === 'desparasitacion' ? 'su desparasitación' : (it.motivo || 'su cita');
+  const cuando = it.fecha === hoyLima() ? 'hoy' : `el ${it.fecha.slice(8, 10)}/${it.fecha.slice(5, 7)}`;
+  return `Hola ${it.owner || ''}, le saluda ${cuenta.nombre} 🐾. A ${it.pet || 'su mascota'} le toca ${que} ${cuando}. ¿Le reservamos un horario?`;
+}
+const marcaAvisado = iso => `<small class="avisado"><i class="fa-solid fa-check"></i> Avisado el ${esc(fmtDia(iso))}</small>`;
+async function cargarLesToca() {
+  const caja = $('les-toca');
+  let items;
+  try { items = ((await llamar('vet_les_toca')) || {}).items || []; } catch (e) { caja.classList.add('hidden'); return; }
+  caja.innerHTML = '<h3><i class="fa-solid fa-bell"></i> Les toca esta semana</h3>' + (items.length ? items.map(it => `
+    <div class="item toca">
+      ${fotoMini(it.photo, 'pac-foto')}
+      <span class="item-txt"><b>${esc(it.pet || 'Mascota')}</b>
+        <small>${esc(it.owner || '')}</small>
+        <small>${esc(it.tipo === 'cita' ? `Cita: ${it.motivo || ''}` : TIPO_TOCA[it.tipo])} · ${esc(cuandoToca(it.fecha))}</small>
+        ${it.avisado_en ? marcaAvisado(it.avisado_en) : ''}</span>
+      <span class="item-der"><a class="btn btn-verde" href="${esc(waA(it.phone, mensajeLesToca(it)))}" target="_blank" rel="noopener"
+        data-avisar data-pet="${esc(it.pet_id)}" data-tipo="${esc(it.tipo)}" data-fecha="${esc(it.fecha)}"><i class="fa-brands fa-whatsapp"></i> <span>Avisar</span></a></span>
+    </div>`).join('') : '<p class="vacio">Esta semana no le toca a nadie.</p>');
+  caja.classList.remove('hidden');
+}
 
 async function cargarPacientes() {
   const caja = $('lista-pacientes');
@@ -438,8 +468,17 @@ document.querySelectorAll('.volver-entrar').forEach(b => b.addEventListener('cli
 document.querySelectorAll('.ir-datos').forEach(b => b.addEventListener('click', irADatos));
 alClic('btn-revisar', () => ocupado($('btn-revisar'), 'Revisando...', revisarAcceso));
 alClic('btn-salir', salir);
-alClic('ficha-volver', () => { verLista(); pintarPacientes(); });
+alClic('ficha-volver', () => { verLista(); pintarPacientes(); cargarLesToca(); });   // por si registró una próxima cita
 $('filtro').addEventListener('input', pintarPacientes);
+$('les-toca').addEventListener('click', e => {
+  const enlace = e.target.closest('[data-avisar]');
+  if (!enlace) return;   // el enlace abre WhatsApp por sí solo; esto solo deja registro de que se avisó
+  const { pet, tipo, fecha } = enlace.dataset;
+  llamar('vet_marcar_avisado', { p_pet: pet, p_tipo: tipo, p_fecha: fecha }).then(r => {
+    const txt = enlace.closest('.item').querySelector('.item-txt');
+    if (r && r.estado === 'ok' && !txt.querySelector('.avisado')) txt.insertAdjacentHTML('beforeend', marcaAvisado(new Date().toISOString()));
+  }).catch(() => {});
+});
 $('lista-pacientes').addEventListener('click', e => {
   const b = e.target.closest('[data-paciente]');
   if (b) abrirFicha(b.dataset.paciente);

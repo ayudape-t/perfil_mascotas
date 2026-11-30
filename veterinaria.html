@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="vendor/iconos/css/iconos.min.css">
   <script src="vendor/supabase-js-2.118.0/supabase.js"></script>
   <link rel="stylesheet" href="css/soporte.css?v=4">
-  <link rel="stylesheet" href="css/veterinaria.css?v=6">
+  <link rel="stylesheet" href="css/veterinaria.css?v=7">
 </head>
 <body>
   <main class="shell">
@@ -130,6 +130,7 @@
     <!-- ===================== PORTAL ===================== -->
     <section id="app" class="hidden">
       <div id="vista-lista" class="cuerpo">
+        <section id="les-toca" class="tarjeta hidden" aria-live="polite"></section>
         <form id="form-pedir" class="tarjeta" novalidate>
           <h3><i class="fa-solid fa-circle-plus"></i> Nuevo paciente</h3>
           <p class="intro">Escribe el código de su placa o pega el enlace de su QR. Su dueño recibe tu pedido y, cuando acepte, verás su ficha aquí.</p>
@@ -168,6 +169,6 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="js/comun.js?v=5"></script>
-  <script src="js/veterinaria.js?v=3"></script>
+  <script src="js/veterinaria.js?v=4"></script>
 </body>
 </html>
