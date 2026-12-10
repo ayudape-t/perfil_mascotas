@@ -9,8 +9,8 @@
   <!-- Seguridad: el navegador solo ejecuta scripts de este sitio (nada en línea ni de otros dominios); esta página no usa la base de datos -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <script src="js/dominio.js?v=2"></script>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#29170d">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d110a">
   <meta name="color-scheme" content="light">
   <title>Kutimuy · Placa con QR y NFC para tu mascota</title>
   <meta name="description" content="Placa con código QR y NFC para el collar de tu perro o gato: quien la encuentra ve su perfil sin instalar nada y a ti te llega el aviso al instante. Pago único. Huánuco y envíos a todo el Perú.">
@@ -28,224 +28,311 @@
   <link rel="apple-touch-icon" href="icono-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@600;800&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="vendor/iconos/css/iconos.min.css?v=1">
-  <link rel="stylesheet" href="css/inicio.css?v=6">
+  <link rel="stylesheet" href="css/inicio.css?v=7">
 </head>
 <body>
-  <header class="cab">
-    <a class="marca" href="inicio.html" aria-label="Kutimuy, inicio"><img src="kutimuy-alas.svg" alt="Kutimuy" width="220" height="90"></a>
-    <nav aria-label="Para quien ya tiene placa"><a href="app.html"><i class="fa-solid fa-paw" aria-hidden="true"></i> Mis mascotas</a></nav>
-  </header>
 
-  <main class="tela">
-    <!-- Primera pantalla: la escena de la calle y la oferta -->
-    <section class="portada" aria-labelledby="titulo">
-      <figure>
-        <picture>
-          <source media="(min-width: 860px)" srcset="inicio/calle-ancho.webp" width="1280" height="720">
-          <img src="inicio/calle-celular.webp" width="1200" height="900" fetchpriority="high"
-               alt="Ilustración: una perrita blanca con collar rojo corre sola por una calle de casas coloniales de Huánuco">
-        </picture>
-      </figure>
-      <div class="texto">
-        <h1 id="titulo">Si se escapa, su placa <em>sabe a quién avisar.</em></h1>
-        <p class="bajada">Placa con código QR y NFC para su collar. Quien la encuentra la escanea con su celular, sin instalar nada, y a ti te llega el aviso al instante.</p>
-        <ul class="datos">
-          <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Lanzamiento S/ 35, sin mensualidades</li>
-          <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Huánuco y envíos a todo el Perú</li>
-        </ul>
-        <div class="acciones">
-          <a class="btn-pedir" href="https://wa.me/51921512933?text=Hola%20Kutimuy%2C%20quiero%20pedir%20una%20placa%20para%20mi%20mascota." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Pedir mi placa por WhatsApp</a>
-          <a class="enlace-ver" href="#historia">Mira cómo funciona <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a>
-        </div>
-      </div>
-    </section>
-
-    <div class="franja" aria-hidden="true"></div>
-
-    <!-- La historia: lo que pasa si se pierde -->
-    <section class="historia" id="historia" aria-label="Cómo funciona">
-      <article class="escena">
-        <figure>
-          <picture>
-            <source media="(min-width: 860px)" srcset="inicio/escanea-ancho.webp" width="1280" height="720">
-            <img src="inicio/escanea-celular.webp" width="1200" height="900" loading="lazy"
-                 alt="Ilustración: junto a la placa redonda de Kutimuy que cuelga del collar, el celular de un vecino ya muestra el perfil de Princesa con sus botones de WhatsApp y Llamar">
-          </picture>
-        </figure>
-        <div class="texto">
-          <h2><span class="paso" aria-hidden="true">1</span> Alguien escanea su placa</h2>
-          <p>Con la cámara del celular o acercándolo a la placa (NFC). No necesita instalar nada: se abre su perfil con su foto, su nombre y botones para llamarte o escribirte por WhatsApp.</p>
-        </div>
-      </article>
-
-      <div class="franja" aria-hidden="true"></div>
-
-      <article class="escena">
-        <figure class="aviso-foto">
-          <picture>
-            <source media="(min-width: 860px)" srcset="inicio/aviso-ancho.webp" width="1200" height="900">
-            <img src="inicio/aviso-celular.webp" width="760" height="900" loading="lazy"
-                 alt="Ilustración: un hilo bordado llega desde el perfil escaneado hasta tu celular, que tiene la pantalla bloqueada">
-          </picture>
-          <div class="notif" role="img" aria-label="Ejemplo del aviso que te llega por Telegram: Princesa está marcada como perdida y alguien acaba de escanear su placa; incluye la ubicación de quien escaneó">
-            <div class="app"><i class="fa-brands fa-telegram" aria-hidden="true"></i><span>Telegram</span><span>ejemplo</span></div>
-            <b>Kutimuy</b>
-            <p>Princesa está marcada como PERDIDA y alguien acaba de escanear su placa.</p>
-            <span class="ubic"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Ubicación de quien escaneó</span>
-          </div>
-        </figure>
-        <div class="texto">
-          <h2><span class="paso" aria-hidden="true">2</span> Te llega el aviso al instante</h2>
-          <p>Cada vez que escanean su placa, Kutimuy te avisa por Telegram. Si la marcaste como perdida, quien la encontró también puede enviarte su ubicación con un toque.</p>
-        </div>
-      </article>
-
-      <div class="franja" aria-hidden="true"></div>
-
-      <article class="escena">
-        <figure>
-          <picture>
-            <source media="(min-width: 860px)" srcset="inicio/comunidad-ancho.webp" width="1280" height="720">
-            <img src="inicio/comunidad-celular.webp" width="1200" height="900" loading="lazy"
-                 alt="Ilustración: en el Puente Calicanto de Huánuco, un vecino con chompa verde se acerca a la perrita perdida">
-          </picture>
-        </figure>
-        <div class="texto">
-          <h2><span class="paso" aria-hidden="true">3</span> Pides ayuda a toda la comunidad</h2>
-          <p>Con un toque activas su alarma: su perfil pide ayuda, armas un afiche «¡Se busca!» y publicas su aviso en el canal de la comunidad, con la zona aproximada en un mapa y un botón para compartirlo por WhatsApp.</p>
-        </div>
-      </article>
-    </section>
-
-    <div class="franja" aria-hidden="true"></div>
-
-    <!-- Lo que hace en el día a día -->
-    <section class="ademas" aria-labelledby="t-ademas">
-      <h2 id="t-ademas">Y todos los días, su ficha a la mano</h2>
-      <ul class="lista">
-        <li><span class="ico" aria-hidden="true"><i class="fa-solid fa-syringe"></i></span><div><h3>Vacunas y desparasitaciones</h3><p>Anota sus fechas y te recordamos por Telegram cuando le toca. Con un toque lo marcas como hecho.</p></div></li>
-        <li><span class="ico" aria-hidden="true"><i class="fa-solid fa-notes-medical"></i></span><div><h3>Ficha de salud</h3><p>Alergias, medicación y alimentación: muy útil si alguien la encuentra o en una emergencia.</p></div></li>
-        <li><span class="ico" aria-hidden="true"><i class="fa-solid fa-user-doctor"></i></span><div><h3>Su veterinaria, con tu permiso</h3><p>Ve su ficha, anota sus consultas y te escribe por WhatsApp cuando le toca su vacuna. Le quitas el acceso cuando quieras.</p></div></li>
-        <li><span class="ico" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span><div><h3>Tú decides qué se ve</h3><p>Tu PIN y tus celulares de confianza protegen su panel. Diagnósticos y ubicaciones solo los ves tú.</p></div></li>
-        <li><span class="ico" aria-hidden="true"><i class="fa-solid fa-mobile-screen-button"></i></span><div><h3>App «Mis mascotas»</h3><p>Todas tus mascotas a un toque desde la pantalla de tu celular.</p></div></li>
-        <li><span class="ico" aria-hidden="true"><i class="fa-solid fa-id-card"></i></span><div><h3>Carnet digital</h3><p>Con su foto y su código QR, listo para guardar en el celular.</p></div></li>
-      </ul>
-    </section>
-
-    <!-- La compra -->
-    <section class="compra" id="pedir" aria-labelledby="t-compra">
-      <div class="franja" aria-hidden="true"></div>
-      <div class="dentro">
-        <h2 id="t-compra">Lo que te llevas</h2>
-        <div>
-          <ul class="recibes">
-            <li><i class="fa-solid fa-tag" aria-hidden="true"></i><span>La placa con código QR y chip NFC para su collar.</span></li>
-            <li><i class="fa-solid fa-key" aria-hidden="true"></i><span>La tarjeta con su código de activación: la activas desde tu celular en un par de minutos.</span></li>
-            <li><i class="fa-solid fa-truck" aria-hidden="true"></i><span>Entrega en persona en Huánuco o envío a todo el Perú.</span></li>
-          </ul>
-          <p class="garantia">Garantía de 6 meses por defectos de fabricación. Si no la activaste y conservas su empaque, puedes devolverla dentro de 7 días calendario. <a href="privacidad.html#compra">Condiciones</a></p>
-        </div>
-        <div>
-          <div class="precio">
-            <p class="cifra">S/ 35 <del><span class="oculto">antes</span> S/ 45</del></p>
-            <span>Precio de lanzamiento: solo las primeras 15 placas. Pago único, sin mensualidades.</span>
-            <small>Precio regular: S/ 45.</small>
-          </div>
-          <a class="btn-pedir" href="https://wa.me/51921512933?text=Hola%20Kutimuy%2C%20quiero%20pedir%20una%20placa%20para%20mi%20mascota%20a%20precio%20de%20lanzamiento%20(S%2F%2035)." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Pedir mi placa a S/ 35</a>
-        </div>
-      </div>
-      <div class="franja" aria-hidden="true"></div>
-    </section>
-
-    <!-- El comercial -->
-    <section class="video" aria-labelledby="t-video">
-      <h2 id="t-video">Míralo en 30 segundos</h2>
-      <video controls preload="none" playsinline poster="inicio/comercial-portada.webp" width="1280" height="720"
-             aria-describedby="d-video"><source src="inicio/kutimuy-comercial.mp4" type="video/mp4"></video>
-      <p id="d-video" class="oculto">Comercial de Kutimuy: Princesa se escapa por las calles de Huánuco, un vecino escanea su placa y su familia recibe el aviso en Telegram.</p>
-    </section>
-
-    <!-- Preguntas frecuentes -->
-    <section class="preguntas" aria-labelledby="t-preguntas">
-      <h2 id="t-preguntas">Preguntas frecuentes</h2>
-      <details><summary>¿Quien la encuentra necesita una app? <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
-        <p>No. Solo la cámara de su celular, o acercarlo a la placa si su celular tiene NFC.</p></details>
-      <details><summary>¿Funciona con cualquier celular? <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
-        <p>El código QR funciona con cualquier celular con cámara. El NFC, con los Android que lo tienen y con iPhone XS o más nuevos.</p></details>
-      <details><summary>¿Tengo que pagar cada mes? <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
-        <p>No. Es un pago único: S/ 35 por lanzamiento (solo las primeras 15 placas); el precio regular es S/ 45.</p></details>
-      <details><summary>¿Y si cambio de número? <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
-        <p>Lo cambias tú mismo en su panel, con tu PIN. La placa sigue siendo la misma.</p></details>
-      <details><summary>¿Necesito Telegram? <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
-        <p>Es opcional, pero ahí te llegan los avisos cuando escanean su placa y los recordatorios de vacunas. Sin Telegram, igual pueden llamarte o escribirte desde su perfil.</p></details>
-      <details><summary>¿Quién ve mis datos? <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
-        <p>Quien escanea ve su perfil y tus datos de contacto. Diagnósticos, recetas y las ubicaciones de los escaneos solo los ves tú. <a href="privacidad.html">Privacidad y términos</a></p></details>
-      <details><summary>¿Mi veterinaria puede ver su ficha? <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
-        <p>Solo si tú le das permiso: al activar una placa que te entregó tu veterinaria, o aceptando su pedido desde tu panel o desde Telegram. Le quitas el acceso cuando quieras.</p></details>
-      <details><summary>¿Sirve si tengo varias mascotas? <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
-        <p>Sí. Cada una lleva su propia placa y las ves todas juntas en la app «Mis mascotas».</p></details>
-    </section>
-
-    <div class="franja" aria-hidden="true"></div>
-
-    <!-- Para veterinarias y peluquerías caninas: entregan Kutimuy y ven a quién le toca -->
-    <section class="clinicas" id="veterinarias" aria-labelledby="t-clinicas">
-      <div class="intro">
-        <h2 id="t-clinicas">¿Tienes una veterinaria o una peluquería canina?</h2>
-        <p>Entrega Kutimuy a tus clientes. Si el dueño te da permiso al activar su placa, su mascota queda en tu panel y cada semana sabes a quién escribirle.</p>
-      </div>
-      <figure class="lestoca" role="img" aria-label="Ejemplo del panel de una veterinaria: la lista Les toca esta semana muestra a Toby con su vacuna mañana, a Luna con su desparasitación en 4 días y a Michi con su baño, ya avisado; cada fila tiene un botón para escribir al dueño por WhatsApp">
-        <div class="lt-cab"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><b>Les toca esta semana</b><span>ejemplo</span></div>
-        <div class="lt-fila"><span class="lt-foto" aria-hidden="true"><i class="fa-solid fa-paw"></i></span><span class="lt-txt"><b>Toby</b><small>Rosa · Vacuna · mañana</small></span><span class="lt-wa" aria-hidden="true"><i class="fa-brands fa-whatsapp"></i></span></div>
-        <div class="lt-fila"><span class="lt-foto" aria-hidden="true"><i class="fa-solid fa-paw"></i></span><span class="lt-txt"><b>Luna</b><small>Ana · Desparasitación · en 4 días</small></span><span class="lt-wa" aria-hidden="true"><i class="fa-brands fa-whatsapp"></i></span></div>
-        <div class="lt-fila"><span class="lt-foto" aria-hidden="true"><i class="fa-solid fa-paw"></i></span><span class="lt-txt"><b>Michi</b><small>Juan · Baño · el viernes</small><small class="lt-ok"><i class="fa-solid fa-check" aria-hidden="true"></i> Avisado</small></span><span class="lt-wa" aria-hidden="true"><i class="fa-brands fa-whatsapp"></i></span></div>
-      </figure>
-      <div class="mas">
-        <ul class="lista">
-          <li><span class="ico" aria-hidden="true"><i class="fa-solid fa-calendar-check"></i></span><div><h3>Sabes a quién le toca</h3><p>Vacunas, desparasitaciones y baños de la semana, con el mensaje de WhatsApp ya escrito para avisar.</p></div></li>
-          <li><span class="ico" aria-hidden="true"><i class="fa-solid fa-notes-medical"></i></span><div><h3>Su ficha a la mano</h3><p>Alergias, vacunas e historial, siempre con el permiso del dueño.</p></div></li>
-          <li><span class="ico" aria-hidden="true"><i class="fa-solid fa-user-doctor"></i></span><div><h3>Registras sus consultas</h3><p>Desde tu celular o tu computadora, y el dueño las ve en su panel.</p></div></li>
-        </ul>
-        <div class="acciones">
-          <a class="btn-pedir" href="https://wa.me/51921512933?text=Hola%20Kutimuy%2C%20tengo%20una%20veterinaria%20o%20peluquer%C3%ADa%20canina%20y%20quiero%20ofrecer%20las%20placas%20a%20mis%20clientes." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Quiero ofrecer Kutimuy</a>
-          <a class="enlace-ver" href="veterinaria.html">Ya tengo cuenta: portal de clínicas <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
-        </div>
-        <p class="nota">El precio por mayor lo conversamos por WhatsApp.</p>
-      </div>
-    </section>
-
-    <div class="franja" aria-hidden="true"></div>
-
-    <!-- Cierre -->
-    <section class="cierre" aria-labelledby="t-cierre">
-      <picture>
-        <source media="(min-width: 860px)" srcset="inicio/juntos-ancho.webp" width="1280" height="720">
-        <img src="inicio/juntos-celular.webp" width="1200" height="900" loading="lazy" alt="">
-      </picture>
-      <div class="texto">
-        <p class="lema" id="t-cierre">Todo lo que tu mascota necesita, <em>en una sola placa.</em></p>
-        <a class="btn-pedir" href="https://wa.me/51921512933?text=Hola%20Kutimuy%2C%20quiero%20pedir%20una%20placa%20para%20mi%20mascota." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Pedir mi placa</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="pie">
-    <ul>
-      <li><a href="app.html"><i class="fa-solid fa-paw" aria-hidden="true"></i> ¿Ya tienes tu placa? Mis mascotas</a></li>
-      <li><a href="veterinaria.html"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i> ¿Eres veterinaria? Portal de clínicas</a></li>
-      <li><a href="https://wa.me/51921512933?text=Hola%20Kutimuy%2C%20tengo%20una%20consulta." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Soporte por WhatsApp</a></li>
-      <li><a href="privacidad.html"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Privacidad y términos</a></li>
-    </ul>
-    <p>© 2026 Kutimuy · Huánuco, Perú</p>
-  </footer>
-
-  <!-- En el celular: el pedido siempre a mano cuando ya no se ve otro botón -->
-  <div class="barra" aria-hidden="true">
-    <a class="btn-pedir" href="https://wa.me/51921512933?text=Hola%20Kutimuy%2C%20quiero%20pedir%20una%20placa%20para%20mi%20mascota." target="_blank" rel="noopener" tabindex="-1"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Pedir mi placa</a>
+<header class="nav" id="nav">
+  <a class="nav-logo" href="#hero" aria-label="Kutimuy, inicio"><img src="kutimuy-alas.svg" alt="Kutimuy" width="104" height="42"></a>
+  <div class="nav-acciones">
+    <a class="nav-link" href="app.html"><i class="fa-solid fa-paw"></i><span>Mis mascotas</span></a>
+    <a class="nav-pedir" href="https://wa.me/51921512933?text=Hola%20Kutimuy%2C%20quiero%20pedir%20una%20placa%20para%20mi%20mascota." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i>Pedir</a>
   </div>
+</header>
 
-  <script src="js/inicio.js?v=1"></script>
+<main>
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-in">
+    <p class="chip entra"><i class="fa-solid fa-location-dot"></i> Hecho en Huánuco · envíos a todo el Perú</p>
+    <h1 class="titulo-hero entra"><span class="l l1">Si se pierde, te avisa.</span> <span class="l l2">En casa, cuida su salud.</span></h1>
+    <div class="hero-placa entra">
+      <div class="hero-sol" aria-hidden="true"></div>
+      <div class="escena"><div class="inclina">
+        <div class="placa" id="placa-hero">
+          <div class="canto" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="cara frente"><img src="inicio/placa.webp" alt="La placa Kutimuy: redonda, con borde de tejido andino, su código QR y el logo"><span class="brillo-placa"></span></div>
+          <div class="cara dorso" aria-hidden="true"><img src="inicio/placa.webp" alt=""><div class="dorso-centro"><i class="fa-solid fa-notes-medical"></i><b>Su ficha<br>de salud</b><small>vacunas · alergias</small></div></div>
+        </div>
+      </div></div>
+      <div class="sombra-placa" aria-hidden="true"></div>
+    </div>
+    <p class="bajada entra">Placa con código QR y chip NFC para su collar. Quien la encuentra la escanea con su celular, sin instalar nada, y a ti te llega el aviso al instante.</p>
+    <div class="hero-precio entra"><strong>S/ 35</strong><s>S/ 45</s><span>Precio de lanzamiento: solo las primeras 15 placas. Pago único.</span></div>
+    <div class="hero-acciones entra">
+      <a class="btn-wa" href="https://wa.me/51921512933?text=Hola%20Kutimuy%2C%20quiero%20pedir%20una%20placa%20para%20mi%20mascota." target="_blank" rel="noopener"><span class="brillo"></span><i class="fa-brands fa-whatsapp"></i> Pedir mi placa por WhatsApp</a>
+      <a class="btn-ver" href="#pelicula">Mira cómo funciona <i class="fa-solid fa-chevron-down"></i></a>
+    </div>
+  </div>
+  <img class="terrazas" src="inicio/terrazas.webp" alt="" width="1600" height="475">
+  <div class="franja" aria-hidden="true"></div>
+</section>
+
+<!-- PELÍCULA: image sequence con scroll -->
+<section class="pelicula" id="pelicula" aria-labelledby="t-peli">
+  <div class="peli-escena" id="peli-escena">
+    <div class="peli-cab">
+      <p class="ceja"><i class="fa-solid fa-paw"></i> Si se pierde</p>
+      <h2 id="t-peli">Así vuelve a casa</h2>
+      <button class="btn-musica peli-musica" type="button" aria-pressed="false"><svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt-off">Activar música</span><span class="txt-on">Quitar música</span></button>
+    </div>
+    <div class="peli-marco">
+      <div class="franja" aria-hidden="true"></div>
+      <video id="peli-video" src="inicio/pelicula.mp4" poster="inicio/pelicula-portada.webp" muted playsinline preload="none" aria-label="El comercial de Kutimuy, por capítulos mientras deslizas: Princesa se escapa, un vecino escanea su placa y su familia la recupera."></video>
+      <p class="peli-sigue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Sigue deslizando</p>
+      <div class="franja" aria-hidden="true"></div>
+    </div>
+    <div class="peli-texto">
+      <ol class="peli-capitulos" aria-live="polite">
+        <li><span class="num">01</span><p>Una puerta abierta… y Princesa se escapa por las calles de Huánuco.</p></li>
+        <li><span class="num">02</span><p>Un vecino la encuentra en el Puente Calicanto.</p></li>
+        <li><span class="num">03</span><p>Escanea su placa con el celular. No necesita instalar nada.</p></li>
+        <li><span class="num">04</span><p>Se abre su ficha y a ti te llega el aviso por Telegram. Él puede mandarte su ubicación con un toque.</p></li>
+        <li><span class="num">05</span><p>¡Otra vez juntos!</p></li>
+      </ol>
+      <div class="peli-barra" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    </div>
+  </div>
+  <div class="peli-quieta">
+    <figure><img src="inicio/pelicula-1.webp" alt="" loading="lazy"><figcaption>01 · Una puerta abierta… y Princesa se escapa por las calles de Huánuco.</figcaption></figure>
+    <figure><img src="inicio/pelicula-2.webp" alt="" loading="lazy"><figcaption>02 · Un vecino la encuentra en el Puente Calicanto.</figcaption></figure>
+    <figure><img src="inicio/pelicula-3.webp" alt="" loading="lazy"><figcaption>03 · Escanea su placa con el celular. No necesita instalar nada.</figcaption></figure>
+    <figure><img src="inicio/pelicula-4.webp" alt="" loading="lazy"><figcaption>04 · Se abre su ficha y a ti te llega el aviso por Telegram.</figcaption></figure>
+    <figure><img src="inicio/pelicula-5.webp" alt="" loading="lazy"><figcaption>05 · ¡Otra vez juntos!</figcaption></figure>
+  </div>
+</section>
+
+<!-- GIRO: la placa de dos caras -->
+<section class="giro" id="giro" aria-label="Una placa, dos trabajos">
+  <div class="giro-dia" aria-hidden="true"></div>
+  <div class="confeti" aria-hidden="true">
+    <i style="left:8%;top:62%;background:#e0a24a"></i><i style="left:16%;top:30%;background:#b4452b"></i><i style="left:24%;top:78%;background:#7f9a3e"></i>
+    <i style="left:33%;top:46%;background:#f8edd1"></i><i style="left:68%;top:70%;background:#e0a24a"></i><i style="left:76%;top:36%;background:#7f9a3e"></i>
+    <i style="left:84%;top:58%;background:#b4452b"></i><i style="left:91%;top:24%;background:#f8edd1"></i><i style="left:58%;top:86%;background:#b4452b"></i>
+    <i style="left:44%;top:18%;background:#e0a24a"></i>
+  </div>
+  <div class="giro-escena">
+    <div class="giro-textos">
+      <h2 class="giro-a">Si se pierde,<br><em>te avisa.</em></h2>
+      <h2 class="giro-b">En casa,<br><em>cuida su salud.</em></h2>
+    </div>
+    <div class="giro-placa escena">
+      <div class="placa" id="placa-giro">
+        <div class="canto" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="cara frente"><img src="inicio/placa.webp" alt="" ><span class="brillo-placa"></span></div>
+        <div class="cara dorso"><img src="inicio/placa.webp" alt=""><div class="dorso-centro"><i class="fa-solid fa-notes-medical"></i><b>Su ficha<br>de salud</b><small>vacunas · alergias</small></div></div>
+      </div>
+      <div class="sombra-placa" aria-hidden="true"></div>
+    </div>
+    <p class="giro-pie"><span class="pa">Una placa, dos trabajos.</span><span class="pb">Una placa, dos trabajos.</span></p>
+  </div>
+</section>
+
+<!-- SALUD: teléfono fijo con pasos -->
+<section class="salud" id="salud" aria-labelledby="t-salud">
+  <div class="salud-escena">
+    <div class="salud-textos">
+      <p class="ceja" id="t-salud"><i class="fa-solid fa-notes-medical"></i> En casa, todos los días</p>
+      <div class="salud-pasos">
+        <article>
+          <h3><i class="fa-solid fa-syringe"></i> Sus vacunas, al día</h3>
+          <p>Anota sus vacunas y desparasitaciones. Te recordamos por Telegram cuando le toca y lo marcas como hecho con un toque.</p>
+        </article>
+        <article>
+          <h3><i class="fa-solid fa-notes-medical"></i> Su ficha a la mano</h3>
+          <p>Alergias, medicación y alimentación: para una emergencia y para quien la encuentre. Diagnósticos y ubicaciones solo los ves tú.</p>
+        </article>
+        <article>
+          <h3><i class="fa-solid fa-user-doctor"></i> Tu veterinaria, con tu permiso</h3>
+          <p>Ve su ficha, anota sus consultas y te escribe por WhatsApp cuando le toca. Le quitas el acceso cuando quieras.</p>
+        </article>
+      </div>
+      <div class="salud-puntos" aria-hidden="true"><i class="activo"></i><i></i><i></i></div>
+    </div>
+    <div class="salud-cel">
+      <div class="cel" role="img" aria-label="Ejemplo de la app de Kutimuy en un celular">
+        <div class="cel-pantalla">
+          <div class="cel-hora"><span>16:32</span><span><span class="ejemplo">ejemplo</span></span></div>
+
+          <div class="pant pant-a">
+            <div class="app-cab"><img src="inicio/princesa.webp" alt=""><div><b>Princesa</b><small>Vacunas y desparasitaciones</small></div></div>
+            <div class="libreta">
+              <h4>Control de vacunas</h4>
+              <div class="fila"><span>Antirrábica</span><em>al día</em></div>
+              <div class="fila"><span>Quíntuple</span><em>al día</em></div>
+              <div class="fila"><span>Desparasitación</span><em class="cambia"><span class="antes">mañana</span><span class="despues">al día</span></em></div>
+              <div class="sello">AL DÍA</div>
+            </div>
+            <div class="recordar"><i class="fa-brands fa-telegram"></i><div><b>Recordatorios por Telegram</b><small>Activados para Princesa</small></div></div>
+            <div class="proximas"><b>Próximas fechas</b><div><span>Antirrábica</span><span>10/09/2027</span></div><div><span>Quíntuple</span><span>18/11/2027</span></div></div>
+            <div class="noti">
+              <div class="noti-cab"><i class="fa-brands fa-telegram"></i><b>Kutimuy</b> · ahora</div>
+              <p>A Princesa le toca su desparasitación mañana.</p>
+              <div class="btn-hecho">Ya está hecho<span class="hecho-ok"><i class="fa-solid fa-check"></i> Hecho</span></div>
+            </div>
+            <span class="dedo"></span>
+          </div>
+
+          <div class="pant pant-b">
+            <div class="ficha-cab"><img src="inicio/princesa.webp" alt=""><b>Princesa</b><small>Ficha de salud</small></div>
+            <div class="dato"><i class="fa-solid fa-shield-dog"></i><div><small>Alergias</small><b>Pollo</b></div></div>
+            <div class="dato"><i class="fa-solid fa-notes-medical"></i><div><small>Medicación</small><b>Ninguna por ahora</b></div></div>
+            <div class="dato"><i class="fa-solid fa-paw"></i><div><small>Alimentación</small><b>Croquetas, 2 veces al día</b></div></div>
+            <div class="dato"><i class="fa-solid fa-calendar-check"></i><div><small>Próxima vacuna</small><b>Antirrábica · 10/09</b></div></div>
+          </div>
+
+          <div class="pant pant-c">
+            <div class="app-cab"><img src="inicio/princesa.webp" alt=""><div><b>Princesa</b><small>Su veterinaria</small></div></div>
+            <div class="pedido">
+              <div class="pedido-cab"><i class="fa-solid fa-user-doctor"></i>Tu veterinaria pide ver la ficha de Princesa</div>
+              <div class="permiso">Permitir acceso<span class="riel"><span class="riel-on"></span><span class="perilla"></span></span></div>
+              <div class="estado-ok"><i class="fa-solid fa-circle-check"></i> Acceso activo. Se lo quitas cuando quieras.</div>
+            </div>
+            <div class="burbuja"><small>Anotado por tu veterinaria</small>Consulta general · 02/11</div>
+            <div class="burbuja wa"><small><i class="fa-brands fa-whatsapp"></i> Tu veterinaria</small>Hola, a Princesa le toca su antirrábica esta semana. ¿Te separo un turno?</div>
+            <span class="dedo"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENTO -->
+<section class="todo" id="todo" aria-labelledby="t-todo">
+  <div class="contenedor">
+    <p class="ceja revela"><i class="fa-solid fa-paw"></i> Todo en una sola placa</p>
+    <h2 class="titulo-sec revela" id="t-todo">Lo que hace <em>por ti</em></h2>
+    <div class="bento">
+      <article class="b b-grande">
+        <div>
+          <span class="ico"><i class="fa-solid fa-bullhorn"></i></span>
+          <h3>Si no aparece, su alarma «¡Se busca!»</h3>
+          <p>Con un toque su perfil pide ayuda, armas un afiche y publicas su aviso en el canal de la comunidad, con la zona aproximada en un mapa y un botón para compartirlo por WhatsApp.</p>
+        </div>
+        <div class="afiche" aria-hidden="true"><b>¡SE BUSCA!</b><img src="inicio/princesa.webp" alt=""><span>Princesa</span><small><i class="fa-solid fa-map-location-dot"></i> Zona aproximada en el mapa</small></div>
+      </article>
+      <article class="b"><span class="ico"><i class="fa-solid fa-qrcode"></i></span><h3>QR y NFC</h3><p>Con la cámara o acercando el celular a la placa. Quien la encuentra no instala nada.</p></article>
+      <article class="b"><span class="ico"><i class="fa-solid fa-lock"></i></span><h3>Tú decides qué se ve</h3><p>Tu PIN y tus celulares de confianza protegen su panel. Diagnósticos y ubicaciones solo los ves tú.</p></article>
+      <article class="b"><span class="ico"><i class="fa-solid fa-mobile-screen-button"></i></span><h3>App «Mis mascotas»</h3><p>Todas tus mascotas a un toque desde la pantalla de tu celular.</p></article>
+      <article class="b"><span class="ico"><i class="fa-solid fa-id-card"></i></span><h3>Carnet digital</h3><p>Con su foto y su código QR, listo para guardar en el celular.</p></article>
+      <article class="b b-cero"><p class="cifra">S/ 0</p><h3>al mes</h3><p>Pago único. Sin mensualidades, nunca.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- PRECIO -->
+<section class="precio" id="precio" aria-labelledby="t-precio">
+  <div class="franja" aria-hidden="true"></div>
+  <div class="contenedor precio-in">
+    <div class="precio-placa-wrap">
+      <div class="hero-sol" aria-hidden="true"></div>
+      <div class="escena"><div class="inclina" id="inclina-precio">
+        <div class="placa precio-placa">
+          <div class="canto" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="cara frente"><img src="inicio/placa.webp" alt="La placa Kutimuy"><span class="brillo-placa"></span></div>
+          <div class="cara dorso" aria-hidden="true"><img src="inicio/placa.webp" alt=""><div class="dorso-centro"><i class="fa-solid fa-notes-medical"></i><b>Su ficha<br>de salud</b><small>vacunas · alergias</small></div></div>
+        </div>
+      </div></div>
+    </div>
+    <div>
+      <p class="ceja" style="color:var(--ocre)">Lo que te llevas</p>
+      <h2 id="t-precio">Una placa. <em>Pago único.</em></h2>
+      <div class="cifras" aria-label="Antes S/ 45, ahora S/ 35">
+        <span class="p-antes">S/ 45<span class="p-raya"></span></span>
+        <span class="p-ahora">S/ 35</span>
+      </div>
+      <p class="p-nota">Precio de lanzamiento: solo las primeras 15 placas. Precio regular: S/ 45.</p>
+      <ul class="incluye">
+        <li><i class="fa-solid fa-check"></i><span>La placa con código QR y chip NFC para su collar.</span></li>
+        <li><i class="fa-solid fa-check"></i><span>La tarjeta con su código de activación: la activas desde tu celular en un par de minutos.</span></li>
+        <li><i class="fa-solid fa-check"></i><span>Entrega en persona en Huánuco o envío a todo el Perú.</span></li>
+      </ul>
+      <a class="btn-wa" href="https://wa.me/51921512933?text=Hola%20Kutimuy%2C%20quiero%20pedir%20una%20placa%20para%20mi%20mascota%20a%20precio%20de%20lanzamiento%20(S%2F%2035)." target="_blank" rel="noopener"><span class="brillo"></span><i class="fa-brands fa-whatsapp"></i> Pedir mi placa a S/ 35</a>
+      <p class="garantia">Garantía de 6 meses por defectos de fabricación. Si no la activaste y conservas su empaque, puedes devolverla dentro de 7 días calendario. <a href="privacidad.html#compra">Condiciones</a></p>
+    </div>
+  </div>
+  <div class="franja" aria-hidden="true"></div>
+</section>
+
+<!-- CLÍNICAS -->
+<section class="clinicas" id="clinicas" aria-labelledby="t-clinicas">
+  <div class="contenedor clinicas-in">
+    <div>
+      <p class="ceja revela"><i class="fa-solid fa-stethoscope"></i> Para veterinarias y peluquerías caninas</p>
+      <h2 class="titulo-sec revela" id="t-clinicas">Cada semana, sabes <em>a quién le toca</em></h2>
+      <p class="lead revela">Entrega Kutimuy a tus clientes. Si el dueño te da permiso al activar su placa, su mascota queda en tu panel.</p>
+      <ul class="beneficios">
+        <li class="revela"><i class="fa-solid fa-calendar-check"></i><div><b>Sabes a quién le toca</b><span>Vacunas, desparasitaciones y baños de la semana, con el mensaje de WhatsApp ya escrito.</span></div></li>
+        <li class="revela"><i class="fa-solid fa-notes-medical"></i><div><b>Su ficha a la mano</b><span>Alergias, vacunas e historial, siempre con el permiso del dueño.</span></div></li>
+        <li class="revela"><i class="fa-solid fa-user-doctor"></i><div><b>Registras sus consultas</b><span>Desde tu celular o tu computadora, y el dueño las ve en su panel.</span></div></li>
+      </ul>
+      <div class="clinicas-acciones revela">
+        <a class="btn-wa" href="https://wa.me/51921512933?text=Hola%20Kutimuy%2C%20tengo%20una%20veterinaria%20o%20peluquer%C3%ADa%20canina%20y%20quiero%20ofrecer%20las%20placas%20a%20mis%20clientes." target="_blank" rel="noopener"><span class="brillo"></span><i class="fa-brands fa-whatsapp"></i> Quiero ofrecer Kutimuy</a>
+        <a class="sec" href="veterinaria.html">Portal de clínicas</a>
+      </div>
+      <p class="nota-mayor revela">El precio por mayor lo conversamos por WhatsApp.</p>
+    </div>
+    <div class="lestoca revela" aria-label="Ejemplo de la lista Les toca esta semana del portal de clínicas">
+      <div class="lestoca-cab"><b><i class="fa-solid fa-calendar-check"></i> Les toca esta semana</b><span class="ejemplo">ejemplo</span></div>
+      <div class="lt"><span class="lt-av"><i class="fa-solid fa-paw"></i></span><div class="lt-txt"><b>Toby</b><small>Rosa · Vacuna · mañana</small></div><button class="lt-avisar" type="button"><i class="fa-brands fa-whatsapp"></i> Avisar</button></div>
+      <div class="lt"><span class="lt-av"><i class="fa-solid fa-paw"></i></span><div class="lt-txt"><b>Luna</b><small>Ana · Desparasitación · en 4 días</small></div><button class="lt-avisar" type="button"><i class="fa-brands fa-whatsapp"></i> Avisar</button></div>
+      <div class="lt"><span class="lt-av"><i class="fa-solid fa-paw"></i></span><div class="lt-txt"><b>Michi</b><small>Juan · Baño · el viernes</small></div><button class="lt-avisar hecho" type="button" disabled><i class="fa-solid fa-check"></i> Avisado</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="preguntas" aria-labelledby="t-faq">
+  <div class="contenedor">
+    <h2 class="titulo-sec revela" id="t-faq">Preguntas <em>frecuentes</em></h2>
+    <div class="faq-lista">
+      <details><summary>¿Quien la encuentra necesita una app? <i class="fa-solid fa-chevron-down"></i></summary><p>No. Solo la cámara de su celular, o acercarlo a la placa si su celular tiene NFC.</p></details>
+      <details><summary>¿Funciona con cualquier celular? <i class="fa-solid fa-chevron-down"></i></summary><p>El código QR funciona con cualquier celular con cámara. El NFC, con los Android que lo tienen y con iPhone XS o más nuevos.</p></details>
+      <details><summary>¿Tengo que pagar cada mes? <i class="fa-solid fa-chevron-down"></i></summary><p>No. Es un pago único: S/ 35 por lanzamiento (solo las primeras 15 placas); el precio regular es S/ 45.</p></details>
+      <details><summary>¿Y si cambio de número? <i class="fa-solid fa-chevron-down"></i></summary><p>Lo cambias tú mismo en su panel, con tu PIN. La placa sigue siendo la misma.</p></details>
+      <details><summary>¿Necesito Telegram? <i class="fa-solid fa-chevron-down"></i></summary><p>Es opcional, pero ahí te llegan los avisos cuando escanean su placa y los recordatorios de vacunas. Sin Telegram, igual pueden llamarte o escribirte desde su perfil.</p></details>
+      <details><summary>¿Quién ve mis datos? <i class="fa-solid fa-chevron-down"></i></summary><p>Quien escanea ve su perfil y tus datos de contacto. Diagnósticos, recetas y las ubicaciones de los escaneos solo los ves tú. <a href="privacidad.html">Privacidad y términos</a></p></details>
+      <details><summary>¿Mi veterinaria puede ver su ficha? <i class="fa-solid fa-chevron-down"></i></summary><p>Solo si tú le das permiso: al activar una placa que te entregó tu veterinaria, o aceptando su pedido desde tu panel o desde Telegram. Le quitas el acceso cuando quieras.</p></details>
+      <details><summary>¿Sirve si tengo varias mascotas? <i class="fa-solid fa-chevron-down"></i></summary><p>Sí. Cada una lleva su propia placa y las ves todas juntas en la app «Mis mascotas».</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<section class="cierre" id="cierre" aria-labelledby="t-cierre">
+  <div class="marq marq-1" aria-hidden="true">Una placa · dos trabajos · Una placa · dos trabajos · Una placa · dos trabajos ·</div>
+  <div class="marq marq-2" aria-hidden="true">Si se pierde · en casa · Si se pierde · en casa · Si se pierde · en casa ·</div>
+  <div class="collar" aria-hidden="true"></div>
+  <div class="colgante" id="colgante" role="img" aria-label="La placa Kutimuy colgando de un collar rojo"><div class="argolla"></div><img src="inicio/placa.webp" alt=""></div>
+  <div class="contenedor">
+    <h2 id="t-cierre" class="revela">Que siempre vuelva a casa.</h2>
+    <p class="sub revela">S/ 35 por lanzamiento, pago único. Te la entregamos en Huánuco o te la enviamos a todo el Perú.</p>
+    <a class="btn-wa revela" href="https://wa.me/51921512933?text=Hola%20Kutimuy%2C%20quiero%20pedir%20una%20placa%20para%20mi%20mascota." target="_blank" rel="noopener"><span class="brillo"></span><i class="fa-brands fa-whatsapp"></i> Pedir mi placa por WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="franja" aria-hidden="true" style="margin-top:-40px;margin-bottom:34px"></div>
+  <div class="contenedor pie-in">
+    <img src="kutimuy-alas.svg" alt="Kutimuy" width="114" height="46">
+    <nav aria-label="Pie"><a href="app.html">Mis mascotas</a><a href="veterinaria.html">¿Eres veterinaria?</a><a href="https://wa.me/51921512933?text=Hola%20Kutimuy%2C%20tengo%20una%20consulta." target="_blank" rel="noopener">Soporte por WhatsApp</a><a href="privacidad.html">Privacidad y términos</a></nav>
+    <small>© 2026 Kutimuy · Huánuco, Perú</small>
+  </div>
+</footer>
+
+<div class="barra" id="barra" aria-hidden="true">
+  <div class="precio-mini"><b>S/ 35</b><small>pago único</small></div>
+  <a class="btn-wa" href="https://wa.me/51921512933?text=Hola%20Kutimuy%2C%20quiero%20pedir%20una%20placa%20para%20mi%20mascota." target="_blank" rel="noopener" tabindex="-1"><i class="fa-brands fa-whatsapp"></i> Pedir mi placa</a>
+</div>
+
+
+<script src="vendor/gsap-3.13.0/gsap.min.js"></script>
+<script src="vendor/gsap-3.13.0/ScrollTrigger.min.js"></script>
+<script src="vendor/gsap-3.13.0/SplitText.min.js"></script>
+<script src="js/inicio.js?v=4"></script>
 </body>
 </html>

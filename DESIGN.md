@@ -106,6 +106,8 @@ components:
 
 ## Overview
 
+> **Página de venta (`inicio.html`): «Kutimuy cine» (diciembre 2026).** Deja la tela crema única: escenas a pantalla completa sobre noche (`#1d110a`) que se alternan con crema, con la misma paleta, DynaPuff y Fredoka, franjas de awayo y el verde WhatsApp como única acción de venta. El movimiento va con GSAP 3.13 (`vendor/gsap-3.13.0`), solo `transform` y `opacity`. El efecto estrella es la película del comercial por capítulos (`inicio/pelicula.mp4`): cada tramo de scroll reproduce un capítulo a velocidad normal con su música, y nunca se acelera ni se frena el audio para seguir al dedo. Lo acompañan la placa 3D, el giro de noche a día y el celular de salud fijo en pantalla. Con «reducir movimiento» todo queda quieto y la película se muestra como 5 fotos. El resto de este documento sigue valiendo para las demás páginas y para la paleta, la tipografía y los componentes.
+
 **Creative North Star: "La tela del comercial"**
 
 Kutimuy se ve como una hoja crema extendida sobre un fondo café andino (fondo.webp sobre noche), cosida con franjas de awayo y poblada por las ilustraciones planas del propio comercial: calles coloniales de Huánuco, el Puente Calicanto, la perrita Princesa. Todo el contenido vive dentro de esa tela; fuera de ella solo quedan la insignia con alas, el acceso «Mis mascotas» y el pie.
