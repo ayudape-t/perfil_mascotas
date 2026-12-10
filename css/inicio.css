@@ -53,20 +53,21 @@ h1 em { font-style: normal; color: var(--oxido); }
 .escena { display: grid; gap: 0; }
 .escena figure { margin: 0; position: relative; }
 .escena figure img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
-.escena .aviso-foto img { aspect-ratio: 1 / 1; }
+.escena .aviso-foto img { aspect-ratio: 760 / 900; }
 .escena .texto { padding: 20px 20px 30px; }
 .escena h2 { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: clamp(25px, 6.6vw, 38px); line-height: 1.2; }
 .paso { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--cafe); color: var(--crema); font-size: 21px; border: 3px solid var(--ocre); }
 .escena p { margin: 12px 0 0; font-size: 18px; line-height: 1.5; color: #4a3830; max-width: 36em; }
 
 /* Escena 2: el aviso de Telegram entra deslizándose cuando la escena aparece (el momento de la página) */
-.notif { position: relative; z-index: 2; margin: -54px 16px 0 auto; width: min(340px, calc(100% - 32px)); padding: 13px 15px; border-radius: 20px; background: rgba(255,252,246,.97); box-shadow: 0 22px 40px -16px rgba(43,29,26,.6), 0 0 0 1px rgba(59,36,32,.08); }
-.notif .app { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--suave); }
-.notif .app i { color: #229ed9; font-size: 18px; }
+/* sobre la pantalla bloqueada del celular dibujado (inclinado 3°): aviso-celular.webp en el celular, aviso-ancho.webp en computadora */
+.notif { position: absolute; z-index: 2; left: 28.5%; top: 44%; width: 58%; margin: 0; rotate: 3deg; padding: 10px 12px; border-radius: 16px; background: rgba(255,252,246,.97); box-shadow: 0 22px 40px -16px rgba(43,29,26,.6), 0 0 0 1px rgba(59,36,32,.08); }
+.notif .app { display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--suave); }
+.notif .app i { color: #229ed9; font-size: 15px; }
 .notif .app span:last-child { margin-left: auto; }
-.notif b { display: block; margin-top: 6px; font-size: 16px; color: var(--tinta); }
-.notif p { margin: 3px 0 0; font-size: 15px; line-height: 1.38; color: #3a2a24; }
-.notif .ubic { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-weight: 600; font-size: 14px; color: #1d6fa5; }
+.notif b { display: block; margin-top: 4px; font-size: 14px; color: var(--tinta); }
+.notif p { margin: 2px 0 0; font-size: 13px; line-height: 1.35; color: #3a2a24; }
+.notif .ubic { display: inline-flex; align-items: center; gap: 5px; margin-top: 5px; font-weight: 600; font-size: 12px; color: #1d6fa5; }
 /* Sube y se posa (solo transform y opacity) y, ya quieta, zumba como un celular que vibra al recibirla */
 .js .notif { opacity: 0; transform: translateY(34px) scale(.96); }
 .js .notif.llego { opacity: 1; transform: none; transition: opacity .45s cubic-bezier(.23,1,.32,1), transform .9s cubic-bezier(.16,1,.3,1); animation: zumbido .4s linear .75s; }
@@ -175,8 +176,12 @@ body.con-barra .pie { padding-bottom: calc(96px + env(safe-area-inset-bottom)); 
   .escena { grid-template-columns: 1.3fr 1fr; align-items: center; }
   .escena:nth-child(even) figure { order: 2; }
   .escena .texto { padding: 30px 40px; }
-  /* sobre la pantalla bloqueada del celular dibujado en aviso-ancho.webp (inclinado 3°) */
-  .notif { position: absolute; left: 45%; top: 45%; margin: 0; width: 40%; rotate: 3deg; }
+  .notif { left: 48%; top: 45%; width: 38.5%; padding: 13px 15px; border-radius: 20px; }
+  .notif .app { gap: 8px; font-size: 13px; }
+  .notif .app i { font-size: 18px; }
+  .notif b { margin-top: 6px; font-size: 16px; }
+  .notif p { margin-top: 3px; font-size: 15px; line-height: 1.38; }
+  .notif .ubic { gap: 6px; margin-top: 6px; font-size: 14px; }
   .ademas, .video, .preguntas { padding-left: 48px; padding-right: 48px; }
   .lista { grid-template-columns: 1fr 1fr; column-gap: 40px; }
   .lista li:nth-last-child(2) { border-bottom: 0; }
