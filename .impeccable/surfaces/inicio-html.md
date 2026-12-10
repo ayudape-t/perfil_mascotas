@@ -8,7 +8,7 @@ related_targets: []
 # inicio.html — página de inicio y venta
 
 Scope: la dirección principal sin código de placa (y enlaces compartidos). Visitor mode: Persuade.
-Audience: dueños de perros y gatos en Huánuco y resto del Perú que conocen Kutimuy en persona, por WhatsApp o redes. Job: entender qué hace la placa y pedirla. Action: «Pedir mi placa por WhatsApp» (chat con mensaje escrito). Proof/content: escenas ilustradas del comercial, video del comercial, beneficios reales, garantía y devolución, preguntas frecuentes. Constraints: sin precio hasta que el dueño lo dé; pago único sin mensualidades; envíos y entrega en persona; no prometer que la mascota vuelve; liviana para datos móviles (sin Supabase).
+Audience: dueños de perros y gatos en Huánuco y resto del Perú que conocen Kutimuy en persona, por WhatsApp o redes. Job: entender qué hace la placa y pedirla. Action: «Pedir mi placa por WhatsApp» (chat con mensaje escrito). Proof/content: escenas ilustradas del comercial, video del comercial, beneficios reales, garantía y devolución, preguntas frecuentes, y un bloque para veterinarias y peluquerías caninas (maqueta «Les toca», botón «Quiero ofrecer Kutimuy»). Constraints: precio dado por el dueño (S/ 45; S/ 35 solo las primeras 15 placas); el precio por mayor a clínicas no se publica; pago único sin mensualidades; envíos y entrega en persona; no prometer que la mascota vuelve; liviana para datos móviles (sin Supabase).
 
 ## Direction contract
 THESIS: la página es la historia del comercial contada en tres escenas que muestran el mecanismo (se escapa, alguien escanea, te llega el aviso), no un héroe con titular y fila de tarjetas.

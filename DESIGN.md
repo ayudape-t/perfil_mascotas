@@ -231,13 +231,19 @@ Círculo café de 44 px con número crema de 21 px y anillo ocre de 3 px, en lí
 Filas con ícono en cuadro café redondeado (46 px, ícono ocre) y texto; separadas por hilván punteado. Dos columnas en computadora.
 
 ### Aviso de Telegram (firma)
-Maqueta de notificación en crema clara al 97 %, 20 px de radio, con cabecera de la app en 13 px (ícono `#229ed9`, ubicación `#1d6fa5`; esos azules son de la maqueta y no salen de ella). En celular se superpone al pie de la ilustración (−54 px); en computadora se posa sobre la pantalla bloqueada dibujada, inclinado 3°. Entra una sola vez al aparecer la escena: de 34 px abajo, escala .96 y desenfoque 6 px a reposo (0.9 s, `cubic-bezier(.16,1,.3,1)`). Con movimiento reducido o sin JavaScript queda visible y quieto.
+Maqueta de notificación en crema clara al 97 %, 20 px de radio, con cabecera de la app en 13 px (ícono `#229ed9`, ubicación `#1d6fa5`; esos azules son de la maqueta y no salen de ella). En celular se superpone al pie de la ilustración (−54 px); en computadora se posa sobre la pantalla bloqueada dibujada, inclinado 3°. Es el único efecto memorable de la página: entra una sola vez al aparecer la escena, de 34 px abajo y escala .96 a reposo (0.9 s, `cubic-bezier(.16,1,.3,1)`; opacidad en 0.45 s), y ya quieto zumba 0.4 s como un celular que vibra (`translate` de ±3 px, 0.75 s después). Solo `transform`, `translate` y `opacity`, sin desenfoque. Con movimiento reducido o sin JavaScript queda visible y quieto.
+
+### Ejemplo «Les toca» (bloque de clínicas)
+Maqueta de la lista que ve una veterinaria en su portal, con el mismo material que el aviso de Telegram: crema clara al 97 %, 20 px de radio y sombra Aviso; en computadora se inclina −2° (espejo del aviso). Cabecera con ícono de calendario en óxido y «ejemplo» en 13 px; filas separadas por hilván punteado con foto redonda (huellita ocre sobre crema, anillo ocre), mascota en Fredoka 600 16 px, dueño · qué toca · cuándo en 14 px, y la marca «Avisado» en verde WhatsApp hondo. El WhatsApp de cada fila va en línea (borde verde al 45 %, ícono verde hondo, radio 14 px), nunca lleno: en la página, el verde lleno queda para el botón que de verdad abre WhatsApp. Va en `role="img"` con su descripción.
+
+### Bloque de clínicas
+Sección para veterinarias y peluquerías caninas entre las preguntas y el cierre, separada por franjas de awayo. Titular, una bajada, la maqueta «Les toca», tres ítems con la lista de ficha y el botón de pedido «Quiero ofrecer Kutimuy» (abre WhatsApp, por eso es verde), con el enlace al portal de clínicas debajo. No muestra el precio por mayor: se conversa por WhatsApp. En computadora: texto a la izquierda y la maqueta a la derecha, centrada en alto.
 
 ### Precio
 Cifra en DynaPuff 800 de 40 px en ocre, precio anterior tachado en Fredoka 500 21 px crema tenue, separados de la lista por un hilván ocre al 60 %.
 
 ### Preguntas (acordeón)
-`details` nativos con hilván punteado, pregunta en Fredoka 600 18 px café y chevron óxido que gira 180° al abrir (0.25 s).
+`details` nativos con hilván punteado, pregunta en Fredoka 600 18 px café y chevron óxido que gira 180° al abrir (0.25 s); la respuesta entra desde la pregunta (opacidad y 6 px, 0.22 s, `cubic-bezier(.23,1,.32,1)`), solo sin movimiento reducido.
 
 ## Do's and Don'ts
 

@@ -5,7 +5,7 @@
 /* Página de inicio (inicio.html): la historia de la placa en tres escenas y el pedido por WhatsApp */
 *, *::before, *::after { box-sizing: border-box; }
 :root {
-  --cafe:#3b2420; --oxido:#b4452b; --oxido2:#8f3523; --crema:#f8edd1; --arena:#eadfcf; --tinta:#2b1d1a; --suave:#6b5a4d; --ocre:#e0a24a; --verde:#7f9a3e; --noche:#29170d; --whatsapp:#0f7a45;
+  --cafe:#3b2420; --oxido:#b4452b; --oxido2:#8f3523; --crema:#f8edd1; --arena:#eadfcf; --tinta:#2b1d1a; --suave:#6b5a4d; --ocre:#e0a24a; --verde:#7f9a3e; --noche:#29170d; --whatsapp:#0f7a45; --costura:#dcc29b; --cuerpo:#4a3830;
   --awayo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='12'%3E%3Cpath fill='%233b2420' d='M0 0h28v12H0z'/%3E%3Cpath fill='%23e0a24a' d='M0 0h28v1.6H0zM0 10.4h28V12H0z'/%3E%3Cpath fill='%23b4452b' d='M7 2.4 10.6 6 7 9.6 3.4 6z'/%3E%3Cpath fill='%237f9a3e' d='M21 2.4 24.6 6 21 9.6 17.4 6z'/%3E%3Cpath fill='%23f8edd1' d='M7 4.6 8.4 6 7 7.4 5.6 6zM21 4.6 22.4 6 21 7.4 19.6 6z'/%3E%3Cpath fill='%23e0a24a' d='M14 4.2 15.8 6 14 7.8 12.2 6zM0 4.2 1.8 6 0 7.8zM28 4.2 26.2 6 28 7.8z'/%3E%3C/svg%3E");
   --sombra: 0 14px 30px -14px rgba(43,29,26,.55);
 }
@@ -67,9 +67,11 @@ h1 em { font-style: normal; color: var(--oxido); }
 .notif b { display: block; margin-top: 6px; font-size: 16px; color: var(--tinta); }
 .notif p { margin: 3px 0 0; font-size: 15px; line-height: 1.38; color: #3a2a24; }
 .notif .ubic { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-weight: 600; font-size: 14px; color: #1d6fa5; }
-.js .notif { opacity: 0; transform: translateY(34px) scale(.96); filter: blur(6px); }
-.js .notif.llego { opacity: 1; transform: none; filter: none; transition: opacity .55s, transform .9s cubic-bezier(.16,1,.3,1), filter .7s; }
-@media (prefers-reduced-motion: reduce) { .js .notif { opacity: 1; transform: none; filter: none; } }
+/* Sube y se posa (solo transform y opacity) y, ya quieta, zumba como un celular que vibra al recibirla */
+.js .notif { opacity: 0; transform: translateY(34px) scale(.96); }
+.js .notif.llego { opacity: 1; transform: none; transition: opacity .45s cubic-bezier(.23,1,.32,1), transform .9s cubic-bezier(.16,1,.3,1); animation: zumbido .4s linear .75s; }
+@keyframes zumbido { 20% { translate: -3px 0; } 40% { translate: 3px 0; } 60% { translate: -2px 0; } 80% { translate: 2px 0; } }
+@media (prefers-reduced-motion: reduce) { .js .notif { opacity: 1; transform: none; animation: none; } }
 
 /* Además: lo que hace por ti en el día a día */
 .ademas { padding: 34px 20px 10px; }
@@ -112,6 +114,29 @@ h1 em { font-style: normal; color: var(--oxido); }
 .preguntas details[open] summary i { transform: rotate(180deg); }
 .preguntas details p { margin: 0 0 16px; font-size: 17px; line-height: 1.55; color: #4a3830; max-width: 40em; }
 .preguntas details a { color: var(--oxido2); text-underline-offset: 3px; }
+/* La respuesta aparece desde la pregunta que se tocó */
+@media (prefers-reduced-motion: no-preference) { .preguntas details[open] > p { animation: abrir .22s cubic-bezier(.23,1,.32,1); } }
+@keyframes abrir { from { opacity: 0; transform: translateY(-6px); } }
+
+/* Para veterinarias y peluquerías: qué ganan, la lista «Les toca» como la ven en su panel y el contacto */
+.clinicas { padding: 32px 20px 30px; display: grid; gap: 20px; }
+.clinicas h2 { font-weight: 800; font-size: clamp(26px, 6.6vw, 40px); line-height: 1.2; }
+.clinicas .intro p { margin: 12px 0 0; font-size: 18px; line-height: 1.5; color: var(--cuerpo); max-width: 34em; }
+.clinicas .lista { margin-top: 0; }
+.clinicas .acciones { margin-top: 16px; }
+.clinicas .nota { margin: 10px 0 0; font-size: 15px; line-height: 1.45; color: var(--suave); }
+.lestoca { margin: 0; padding: 12px 14px 4px; border-radius: 20px; background: rgba(255,250,240,.97); box-shadow: 0 22px 40px -16px rgba(43,29,26,.6), 0 0 0 1px rgba(59,36,32,.08); }
+.lt-cab { display: flex; align-items: center; gap: 8px; padding: 2px 2px 10px; font-size: 16px; color: var(--cafe); }
+.lt-cab i { color: var(--oxido); }
+.lt-cab span { margin-left: auto; font-size: 13px; color: var(--suave); }
+.lt-fila { display: grid; grid-template-columns: 42px 1fr 38px; gap: 12px; align-items: center; padding: 11px 2px; border-top: 1.5px dashed var(--costura); }
+.lt-foto { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #fff1d6; color: var(--ocre); font-size: 18px; box-shadow: 0 0 0 1.5px var(--ocre); }
+.lt-txt { display: grid; gap: 1px; min-width: 0; }
+.lt-txt b { font-size: 16px; color: var(--cafe); }
+.lt-txt small { font-size: 14px; line-height: 1.35; color: var(--cuerpo); }
+.lt-txt .lt-ok { color: #0d6d3d; font-weight: 600; }
+/* en el ejemplo el WhatsApp va en línea (no lleno): el único verde lleno de la página es el que de verdad abre WhatsApp */
+.lt-wa { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 14px; border: 1.5px solid rgba(13,109,61,.45); color: #0d6d3d; font-size: 20px; }
 
 /* Cierre: el reencuentro y el pedido */
 .cierre { position: relative; }
@@ -161,6 +186,11 @@ body.con-barra .pie { padding-bottom: calc(96px + env(safe-area-inset-bottom)); 
   .cierre { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; }
   .cierre .texto { text-align: left; padding: 30px 40px; }
   .cierre .btn-pedir { margin-left: 0; }
+  .clinicas { grid-template-columns: 1.05fr 1fr; grid-template-rows: auto 1fr; gap: 6px 56px; padding: 40px 48px; }
+  .clinicas .intro, .clinicas .mas { grid-column: 1; }
+  .clinicas .lestoca { grid-column: 2; grid-row: 1 / 3; align-self: center; rotate: -2deg; }
+  .clinicas .lista { grid-template-columns: 1fr; }
+  .clinicas .lista li:nth-last-child(2) { border-bottom: 1.5px dashed #dcc29b; }
   .pie ul { grid-auto-flow: column; justify-content: start; gap: 4px 28px; }
   .barra { display: none; }
 }
