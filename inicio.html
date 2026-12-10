@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@600;800&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="vendor/iconos/css/iconos.min.css?v=1">
-  <link rel="stylesheet" href="css/inicio.css?v=4">
+  <link rel="stylesheet" href="css/inicio.css?v=5">
 </head>
 <body>
   <header class="cab">
@@ -125,9 +125,9 @@
     <section class="ademas" aria-labelledby="t-ademas">
       <h2 id="t-ademas">Y todos los días, su ficha a la mano</h2>
       <ul class="lista">
-        <li><span class="ico" aria-hidden="true"><i class="fa-solid fa-syringe"></i></span><div><h3>Vacunas y desparasitaciones</h3><p>Anota sus fechas y te recordamos por Telegram cuando le toca.</p></div></li>
+        <li><span class="ico" aria-hidden="true"><i class="fa-solid fa-syringe"></i></span><div><h3>Vacunas y desparasitaciones</h3><p>Anota sus fechas y te recordamos por Telegram cuando le toca. Con un toque lo marcas como hecho.</p></div></li>
         <li><span class="ico" aria-hidden="true"><i class="fa-solid fa-notes-medical"></i></span><div><h3>Ficha de salud</h3><p>Alergias, medicación y alimentación: muy útil si alguien la encuentra o en una emergencia.</p></div></li>
-        <li><span class="ico" aria-hidden="true"><i class="fa-solid fa-user-doctor"></i></span><div><h3>Su veterinaria anota las consultas</h3><p>Solo con tu permiso, y quedan en su historial.</p></div></li>
+        <li><span class="ico" aria-hidden="true"><i class="fa-solid fa-user-doctor"></i></span><div><h3>Su veterinaria, con tu permiso</h3><p>Ve su ficha, anota sus consultas y te escribe por WhatsApp cuando le toca su vacuna. Le quitas el acceso cuando quieras.</p></div></li>
         <li><span class="ico" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span><div><h3>Tú decides qué se ve</h3><p>Tu PIN y tus celulares de confianza protegen su panel. Diagnósticos y ubicaciones solo los ves tú.</p></div></li>
         <li><span class="ico" aria-hidden="true"><i class="fa-solid fa-mobile-screen-button"></i></span><div><h3>App «Mis mascotas»</h3><p>Todas tus mascotas a un toque desde la pantalla de tu celular.</p></div></li>
         <li><span class="ico" aria-hidden="true"><i class="fa-solid fa-id-card"></i></span><div><h3>Carnet digital</h3><p>Con su foto y su código QR, listo para guardar en el celular.</p></div></li>
@@ -182,6 +182,38 @@
         <p>Es opcional, pero ahí te llegan los avisos cuando escanean su placa y los recordatorios de vacunas. Sin Telegram, igual pueden llamarte o escribirte desde su perfil.</p></details>
       <details><summary>¿Quién ve mis datos? <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
         <p>Quien escanea ve su perfil y tus datos de contacto. Diagnósticos, recetas y las ubicaciones de los escaneos solo los ves tú. <a href="privacidad.html">Privacidad y términos</a></p></details>
+      <details><summary>¿Mi veterinaria puede ver su ficha? <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+        <p>Solo si tú le das permiso: al activar una placa que te entregó tu veterinaria, o aceptando su pedido desde tu panel o desde Telegram. Le quitas el acceso cuando quieras.</p></details>
+      <details><summary>¿Sirve si tengo varias mascotas? <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+        <p>Sí. Cada una lleva su propia placa y las ves todas juntas en la app «Mis mascotas».</p></details>
+    </section>
+
+    <div class="franja" aria-hidden="true"></div>
+
+    <!-- Para veterinarias y peluquerías caninas: entregan Kutimuy y ven a quién le toca -->
+    <section class="clinicas" id="veterinarias" aria-labelledby="t-clinicas">
+      <div class="intro">
+        <h2 id="t-clinicas">¿Tienes una veterinaria o una peluquería canina?</h2>
+        <p>Entrega Kutimuy a tus clientes. Si el dueño te da permiso al activar su placa, su mascota queda en tu panel y cada semana sabes a quién escribirle.</p>
+      </div>
+      <figure class="lestoca" role="img" aria-label="Ejemplo del panel de una veterinaria: la lista Les toca esta semana muestra a Toby con su vacuna mañana, a Luna con su desparasitación en 4 días y a Michi con su baño, ya avisado; cada fila tiene un botón para escribir al dueño por WhatsApp">
+        <div class="lt-cab"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><b>Les toca esta semana</b><span>ejemplo</span></div>
+        <div class="lt-fila"><span class="lt-foto" aria-hidden="true"><i class="fa-solid fa-paw"></i></span><span class="lt-txt"><b>Toby</b><small>Rosa · Vacuna · mañana</small></span><span class="lt-wa" aria-hidden="true"><i class="fa-brands fa-whatsapp"></i></span></div>
+        <div class="lt-fila"><span class="lt-foto" aria-hidden="true"><i class="fa-solid fa-paw"></i></span><span class="lt-txt"><b>Luna</b><small>Ana · Desparasitación · en 4 días</small></span><span class="lt-wa" aria-hidden="true"><i class="fa-brands fa-whatsapp"></i></span></div>
+        <div class="lt-fila"><span class="lt-foto" aria-hidden="true"><i class="fa-solid fa-paw"></i></span><span class="lt-txt"><b>Michi</b><small>Juan · Baño · el viernes</small><small class="lt-ok"><i class="fa-solid fa-check" aria-hidden="true"></i> Avisado</small></span><span class="lt-wa" aria-hidden="true"><i class="fa-brands fa-whatsapp"></i></span></div>
+      </figure>
+      <div class="mas">
+        <ul class="lista">
+          <li><span class="ico" aria-hidden="true"><i class="fa-solid fa-calendar-check"></i></span><div><h3>Sabes a quién le toca</h3><p>Vacunas, desparasitaciones y baños de la semana, con el mensaje de WhatsApp ya escrito para avisar.</p></div></li>
+          <li><span class="ico" aria-hidden="true"><i class="fa-solid fa-notes-medical"></i></span><div><h3>Su ficha a la mano</h3><p>Alergias, vacunas e historial, siempre con el permiso del dueño.</p></div></li>
+          <li><span class="ico" aria-hidden="true"><i class="fa-solid fa-user-doctor"></i></span><div><h3>Registras sus consultas</h3><p>Desde tu celular o tu computadora, y el dueño las ve en su panel.</p></div></li>
+        </ul>
+        <div class="acciones">
+          <a class="btn-pedir" href="https://wa.me/51921512933?text=Hola%20Kutimuy%2C%20tengo%20una%20veterinaria%20o%20peluquer%C3%ADa%20canina%20y%20quiero%20ofrecer%20las%20placas%20a%20mis%20clientes." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Quiero ofrecer Kutimuy</a>
+          <a class="enlace-ver" href="veterinaria.html">Ya tengo cuenta: portal de clínicas <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </div>
+        <p class="nota">El precio por mayor lo conversamos por WhatsApp.</p>
+      </div>
     </section>
 
     <div class="franja" aria-hidden="true"></div>
