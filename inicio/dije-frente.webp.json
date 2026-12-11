@@ -1,4 +1,4 @@
 {
-  "prompt": "Origen: imagen del dije que envió el dueño de Kutimuy por WhatsApp el 11/12/2026 (no se sabe si es foto o render). Recorte de la cara en su óvalo, llevado a un disco de 520 px con fondo transparente. En esta cara se borró «helpet» y se escribió «kutimuy» con la letra Fredoka, en dorado, porque el dije que se entrega dice Kutimuy.",
-  "createdAt": "2026-12-11T19:35:15.000Z"
+  "prompt": "Origen: imagen del dije que envió el dueño de Kutimuy por WhatsApp el 11/12/2026 (no se sabe si es foto o render). Ampliada ×2 con el modelo ESRGAN de UpscalerJS (@upscalerjs/esrgan-thick 1.0.0, en el navegador), recortada en su óvalo, llevada a un disco de 760 px con fondo transparente y con un enfoque suave. En esta cara se borró «helpet» y se escribió «kutimuy» con la letra Fredoka, en dorado, porque el dije que se entrega dice Kutimuy.",
+  "createdAt": "2026-12-11T20:01:18.000Z"
 }

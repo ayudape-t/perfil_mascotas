@@ -37,15 +37,6 @@
         "reason": "Sol rojo del comercial detrás de la placa en el hero: motivo de marca, no un brillo decorativo"
       },
       {
-        "rule": "nested-cards",
-        "value": "*",
-        "files": [
-          "inicio.html"
-        ],
-        "createdAt": "2026-12-10T22:00:58.638Z",
-        "reason": "Es el aviso flotante «Sigue deslizando» encima de la película, no una tarjeta anidada"
-      },
-      {
         "rule": "repeating-stripes-gradient",
         "value": "*",
         "files": [

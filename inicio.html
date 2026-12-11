@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="vendor/iconos/css/iconos.min.css?v=1">
-  <link rel="stylesheet" href="css/inicio.css?v=9">
+  <link rel="stylesheet" href="css/inicio.css?v=11">
 </head>
 <body>
 
@@ -77,10 +77,10 @@
       <h2 id="t-peli">Así vuelve a casa</h2>
       <button class="btn-musica peli-musica" type="button" aria-pressed="false"><svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt-off">Activar música</span><span class="txt-on">Quitar música</span></button>
     </div>
-    <div class="peli-marco">
+    <div class="peli-marco" role="button" tabindex="0" aria-label="Comercial de Kutimuy: tócalo para ponerle sonido; vuelve a tocarlo para pausarlo">
       <div class="franja" aria-hidden="true"></div>
-      <video id="peli-video" src="inicio/pelicula.mp4" poster="inicio/pelicula-portada.webp" muted playsinline preload="none" aria-label="El comercial de Kutimuy, por capítulos mientras deslizas: Princesa se escapa, un vecino escanea su placa y su familia la recupera."></video>
-      <p class="peli-sigue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Sigue deslizando</p>
+      <video id="peli-video" src="inicio/pelicula.mp4" poster="inicio/pelicula-portada.webp" muted loop playsinline preload="none" aria-label="El comercial de Kutimuy, de 24 segundos: Princesa se escapa, un vecino escanea su placa y su familia la recupera."></video>
+      <span class="peli-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
       <div class="franja" aria-hidden="true"></div>
     </div>
     <div class="peli-texto">
@@ -93,13 +93,6 @@
       </ol>
       <div class="peli-barra" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
     </div>
-  </div>
-  <div class="peli-quieta">
-    <figure><img src="inicio/pelicula-1.webp" alt="" loading="lazy"><figcaption>01 · Una puerta abierta… y Princesa se escapa por las calles de Huánuco.</figcaption></figure>
-    <figure><img src="inicio/pelicula-2.webp" alt="" loading="lazy"><figcaption>02 · Un vecino la encuentra en el Puente Calicanto.</figcaption></figure>
-    <figure><img src="inicio/pelicula-3.webp" alt="" loading="lazy"><figcaption>03 · Escanea su placa con el celular. No necesita instalar nada.</figcaption></figure>
-    <figure><img src="inicio/pelicula-4.webp" alt="" loading="lazy"><figcaption>04 · Se abre su ficha y a ti te llega el aviso por Telegram.</figcaption></figure>
-    <figure><img src="inicio/pelicula-5.webp" alt="" loading="lazy"><figcaption>05 · ¡Otra vez juntos!</figcaption></figure>
   </div>
 </section>
 
@@ -227,13 +220,14 @@
   <div class="contenedor precio-in">
     <div class="precio-placa-wrap">
       <div class="hero-sol" aria-hidden="true"></div>
-      <div class="escena"><div class="inclina" id="inclina-precio">
+      <button type="button" class="escena voltear" id="voltear-precio" aria-label="Voltear el dije Kutimuy para ver la otra cara"><div class="inclina" id="inclina-precio">
         <div class="placa precio-placa">
           <div class="canto" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <div class="cara frente"><img src="inicio/dije-frente.webp" alt="El dije Kutimuy"><span class="brillo-placa"></span></div>
           <div class="cara dorso" aria-hidden="true"><img src="inicio/dije-dorso.webp" alt=""></div>
         </div>
-      </div></div>
+      </div></button>
+      <p class="voltear-pista" aria-hidden="true"><i class="fa-solid fa-rotate"></i> Tócalo para ver la otra cara</p>
     </div>
     <div>
       <h2 id="t-precio">Una placa. <em>Pago único.</em></h2>
@@ -330,6 +324,6 @@
 <script src="vendor/gsap-3.13.0/gsap.min.js"></script>
 <script src="vendor/gsap-3.13.0/ScrollTrigger.min.js"></script>
 <script src="vendor/gsap-3.13.0/SplitText.min.js"></script>
-<script src="js/inicio.js?v=4"></script>
+<script src="js/inicio.js?v=6"></script>
 </body>
 </html>
