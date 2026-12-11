@@ -60,10 +60,14 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) { .eq i { animation: none; transform: scaleY(.7); } }
 
 /* ---------- Placa 3D ---------- */
-.escena { perspective: 1100px; }
+.escena { perspective: 1100px; padding-top: calc(var(--d) * .38); }  /* espacio para la argolla */
 .inclina { transform-style: preserve-3d; }
 .placa { position: relative; width: var(--d); aspect-ratio: 1; transform-style: preserve-3d; }
 .placa .cara, .placa .canto i { position: absolute; inset: 0; border-radius: 50%; }
+/* Argolla y ojal de acero: van en el plano del dije y giran con él */
+.placa .aro, .placa .ojal { position: absolute; left: 50%; max-width: none; height: auto; backface-visibility: visible; pointer-events: none; }
+.placa .aro { top: calc(var(--d) * -.383); width: calc(var(--d) * .34); transform: translateX(-50%) translateZ(-4.5px); }
+.placa .ojal { top: calc(var(--d) * -.15); width: calc(var(--d) * .2); transform: translateX(-50%) translateZ(-3.75px); }
 .placa .cara { overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .placa .cara img { width: 100%; height: 100%; }
 .placa .canto i { background: #8f8a82; }  /* canto de acero, como el dije */
@@ -252,7 +256,7 @@ a { color: inherit; }
 /* ---------- Precio ---------- */
 .precio { position: relative; overflow: hidden; background: var(--noche); color: var(--crema); padding: 0; }
 .precio-in { display: grid; gap: 30px; align-items: center; padding: 84px 0 90px; }
-.precio-placa-wrap { position: relative; display: grid; place-items: center; --d: min(62vw, 340px); }
+.precio-placa-wrap { position: relative; display: grid; place-items: center; padding-top: 18px; --d: min(62vw, 340px); }
 .precio-placa-wrap .hero-sol { width: calc(var(--d) * 1.9); }
 .voltear { display: block; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .voltear:focus-visible { outline: 3px solid var(--ocre); outline-offset: 10px; }
@@ -313,11 +317,13 @@ a { color: inherit; }
 .marq { white-space: nowrap; font-family: 'DynaPuff', sans-serif; font-size: clamp(44px, 12vw, 150px); line-height: 1; letter-spacing: -.01em; }
 .marq-1 { color: var(--cafe); }
 .marq-2 { color: transparent; -webkit-text-stroke: 2px var(--oxido); margin-top: 6px; }
-.collar { position: relative; height: 34px; margin-top: 40px; background: linear-gradient(180deg, #c4462e, #9b3420); box-shadow: 0 8px 16px -10px rgba(0,0,0,.6); }
+.collar { position: relative; z-index: 2; height: 34px; margin-top: 40px; background: linear-gradient(180deg, #c4462e, #9b3420); box-shadow: 0 8px 16px -10px rgba(0,0,0,.6); }
 .collar::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; bottom: 7px; border-top: 2px dashed rgba(255,226,190,.75); border-bottom: 2px dashed rgba(255,226,190,.75); }
-.colgante { position: relative; width: max-content; margin: -6px auto 0; transform-origin: 50% 0; cursor: pointer; --d: min(46vw, 220px); }
-.argolla { width: calc(var(--d) * .2); height: calc(var(--d) * .2); margin: 0 auto -8px; border-radius: 50%; border: calc(var(--d) * .035) solid #b9b0a2; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); }
-.colgante img { width: var(--d); height: var(--d); filter: drop-shadow(0 20px 24px rgba(59,36,32,.45)); }
+.colgante { position: relative; z-index: 1; width: max-content; margin: -38px auto 0; padding-top: calc(var(--d) * .383); transform-origin: 50% 0; cursor: pointer; --d: min(46vw, 220px); }  /* la argolla abraza el collar */
+.colgante .aro, .colgante .ojal { position: absolute; left: 50%; height: auto; transform: translateX(-50%); }
+.colgante .aro { top: 0; width: calc(var(--d) * .34); }
+.colgante .ojal { top: calc(var(--d) * .233); width: calc(var(--d) * .2); }
+.colgante .disco { position: relative; display: block; width: var(--d); height: var(--d); filter: drop-shadow(0 20px 24px rgba(59,36,32,.45)); }
 .cierre h2 { margin-top: 34px; font-size: clamp(34px, 8vw, 66px); color: var(--cafe); }
 .cierre p.sub { margin: 12px auto 26px; max-width: 30em; font-size: 18px; color: var(--cafe); }
 
