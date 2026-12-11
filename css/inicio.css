@@ -67,8 +67,8 @@ a { color: inherit; }
 .placa .cara { overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .placa .cara img { width: 100%; height: 100%; }
 .placa .canto i { background: #8f8a82; }  /* canto de acero, como el dije */
-.placa .canto i:nth-child(1) { transform: translateZ(-1.5px); } .placa .canto i:nth-child(2) { transform: translateZ(-3px); }
-.placa .canto i:nth-child(3) { transform: translateZ(-4.5px); } .placa .canto i:nth-child(4) { transform: translateZ(-6px); }
+.placa .canto i:nth-child(1) { transform: translateZ(-1.5px); background: #c9c4bb; } .placa .canto i:nth-child(2) { transform: translateZ(-3px); background: #a7a198; }
+.placa .canto i:nth-child(3) { transform: translateZ(-4.5px); background: #8c867d; } .placa .canto i:nth-child(4) { transform: translateZ(-6px); background: #77726a; }
 .placa .dorso { transform: translateZ(-7.5px) rotateY(180deg); }
 .placa .brillo-placa { position: absolute; inset: -40%; background: linear-gradient(110deg, transparent 42%, rgba(255,255,255,.34) 50%, transparent 58%); transform: translateX(-30%); pointer-events: none; mix-blend-mode: screen; }
 .sombra-placa { position: absolute; left: 50%; bottom: calc(var(--d) * -.14); width: calc(var(--d) * .8); height: calc(var(--d) * .12); transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.45), transparent); }
@@ -107,11 +107,15 @@ a { color: inherit; }
 
 /* ---------- Película (image sequence) ---------- */
 .pelicula { position: relative; background: var(--noche); color: var(--crema); }
-.peli-escena { position: relative; height: 100svh; display: grid; align-content: center; justify-items: center; gap: 18px; padding: 64px 0 20px; }
+.peli-escena { position: relative; display: grid; justify-items: center; gap: 18px; padding: 72px 0 60px; }
 .peli-cab { text-align: center; width: min(760px, 100% - 32px); }
 .peli-cab .ceja { color: var(--ocre); margin-bottom: 8px; }
 .peli-cab h2 { font-size: clamp(30px, 7vw, 56px); color: var(--crema); }
-.peli-marco { position: relative; width: 100%; }
+.peli-marco { position: relative; width: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.peli-play { position: absolute; inset: 10px 0; display: grid; place-items: center; opacity: 0; transition: opacity .25s; pointer-events: none; }
+.peli-play svg { width: 68px; height: 68px; padding: 16px 14px 16px 18px; border-radius: 50%; background: rgba(29,17,10,.72); border: 2px solid var(--ocre); color: var(--crema); }
+.pausado .peli-play { opacity: 1; }
+.peli-marco:focus-visible { outline: 3px solid var(--ocre); outline-offset: 4px; }
 .peli-marco .franja { height: 10px; background-size: auto 10px; }
 .peli-marco video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #120a06; }
 @media (min-width: 700px) {
@@ -123,14 +127,9 @@ a { color: inherit; }
 .peli-capitulos li:first-child { opacity: 1; visibility: inherit; }
 .peli-capitulos .num { flex: none; font-family: 'DynaPuff', sans-serif; font-size: 15px; color: var(--ocre); }
 .peli-capitulos p { font-family: 'DynaPuff', sans-serif; font-size: clamp(20px, 5.2vw, 30px); line-height: 1.2; }
-.peli-sigue { position: absolute; left: 50%; bottom: 22px; display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 16px 8px 12px; border-radius: 999px; background: rgba(29,17,10,.88); border: 1.5px solid rgba(224,162,74,.5); color: var(--crema); font: 600 clamp(13px, 3.4vw, 16px) 'Fredoka', sans-serif; white-space: nowrap; box-shadow: 0 8px 20px -8px #000; opacity: 0; transform: translate(-50%, 10px); transition: opacity .35s, transform .35s var(--ease); pointer-events: none; }
-.peli-sigue.visible { opacity: 1; transform: translate(-50%, 0); }
-.peli-sigue svg { width: 20px; height: 20px; color: var(--ocre); animation: sigue 1.3s ease-in-out infinite; }
-@keyframes sigue { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
 .peli-barra { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 16px; }
 .peli-barra i { height: 4px; border-radius: 2px; background: rgba(248,237,209,.16); overflow: hidden; }
 .peli-barra b { display: block; height: 100%; background: var(--ocre); transform-origin: 0 50%; transform: scaleX(0); }
-.peli-quieta { display: none; }
 
 /* ---------- Giro: la placa de dos caras ---------- */
 .giro { position: relative; height: 100svh; overflow: hidden; background: var(--noche); }
@@ -255,6 +254,9 @@ a { color: inherit; }
 .precio-in { display: grid; gap: 30px; align-items: center; padding: 84px 0 90px; }
 .precio-placa-wrap { position: relative; display: grid; place-items: center; --d: min(62vw, 340px); }
 .precio-placa-wrap .hero-sol { width: calc(var(--d) * 1.9); }
+.voltear { display: block; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.voltear:focus-visible { outline: 3px solid var(--ocre); outline-offset: 10px; }
+.voltear-pista { position: relative; display: inline-flex; align-items: center; gap: 8px; margin: 14px 0 0; font-size: 14px; font-weight: 600; color: var(--ocre); }
 .precio h2 { font-size: clamp(34px, 8vw, 62px); color: var(--crema); }
 .precio h2 em { font-style: normal; color: var(--ocre); }
 .cifras { display: flex; align-items: flex-end; gap: 18px; margin: 22px 0 6px; }
@@ -335,11 +337,6 @@ a { color: inherit; }
 @media (min-width: 900px) { .barra { display: none; } }
 
 /* ---------- Sin movimiento (prefers-reduced-motion) ---------- */
-.quieto .peli-escena { display: none; }
-.quieto .peli-quieta { display: grid; gap: 22px; width: min(1000px, 100% - 32px); margin-inline: auto; padding: 80px 0; }
-.peli-quieta figure { margin: 0; }
-.peli-quieta img { width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; background: #120a06; }
-.peli-quieta figcaption { margin-top: 10px; font-family: 'DynaPuff', sans-serif; font-size: 20px; }
 .quieto .giro { height: auto; }
 .quieto .giro { background: var(--crema); }
 .quieto .giro-dia { display: none; }

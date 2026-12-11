@@ -2,7 +2,7 @@
   © 2026 Kutimuy. Todos los derechos reservados.
   Prohibida la copia, reproducción o distribución total o parcial de este código, diseño, textos e imágenes sin autorización escrita del titular.
 */
-/* Página de venta «Kutimuy cine»: menú que se oculta, barra fija de pedido, película por capítulos con su música,
+/* Página de venta «Kutimuy cine»: menú que se oculta, barra fija de pedido, el comercial como video de Instagram,
    placa 3D y escenas al deslizar (GSAP en vendor/gsap-3.13.0). Con «reducir movimiento» todo queda quieto. */
 (function () {
   'use strict';
@@ -41,12 +41,13 @@
     });
   });
 
-  /* ---------- Película: el dedo elige el capítulo; cada capítulo se reproduce a velocidad normal, con su música ----------
-     Así la imagen y el sonido se ven y se oyen bien aunque la persona deslice muy rápido o muy lento. */
-  var video = $('#peli-video'), aviso = $('.peli-sigue'), botonSonido = $('.peli-musica');
-  var DESDE = [0, 5.75, 9.35, 12.6, 18.6], HASTA = [5.75, 9.35, 12.6, 18.6, 23.8];  // cortes limpios entre escenas del comercial
+  /* ---------- Película: como un video de Instagram ----------
+     Empieza sola y sin sonido cuando está a la vista, se pausa al salir, y un toque (en el video o en el botón) le pone la música.
+     Con «reducir movimiento» no arranca sola: se reproduce cuando la tocan. */
+  var video = $('#peli-video'), marco = $('.peli-marco'), botonSonido = $('.peli-musica');
+  var DESDE = [0, 5.75, 9.35, 12.6, 18.6], HASTA = [5.75, 9.35, 12.6, 18.6, 23.8];  // escenas del comercial, para los subtítulos
   var capitulos = $$('.peli-capitulos li'), barras = $$('.peli-barra b');
-  var peliST = null, meta = -1, hasta = 0, entrada = -1, vol = 1, paradoDesde = 0, capActual = 0, bucle = false;
+  var capActual = 0, aLaVista = false, laPausaron = false;
   video.muted = true;
   function capDe(t) { var c = 0; DESDE.forEach(function (d, k) { if (t >= d) c = k; }); return c; }
   function mostrarCapitulo(c, t) {
@@ -61,44 +62,28 @@
       gsap.fromTo(capitulos[c], { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: .45, ease: 'power3.out', overwrite: true });
     } else { gsap.set(antes, { autoAlpha: 0 }); gsap.set(capitulos[c], { autoAlpha: 1 }); }
   }
-  function irA(c) {  // la persona deslizó hasta el capítulo c
-    if (c === meta) return;
-    var actual = capDe(video.currentTime);
-    meta = c; hasta = HASTA[c] - .04;
-    // el capítulo siguiente sigue de corrido; si retrocede o salta varios, va directo al que está mirando
-    if (c !== actual && c !== actual + 1) { video.currentTime = DESDE[c]; entrada = DESDE[c]; }
-    if (video.currentTime < hasta) {
-      if (video.paused) entrada = video.currentTime;
-      var r = video.play(); if (r && r.catch) r.catch(function (e) { if (e && e.name === 'NotAllowedError') video.currentTime = hasta; });  // sin reproducción automática (ahorro de batería): muestra el final del capítulo
-    }
-    arrancar();
+  function paso() { mostrarCapitulo(capDe(video.currentTime), video.currentTime); if (!video.paused) requestAnimationFrame(paso); }
+  function puedeSolo() { return !laPausaron && (raiz.classList.contains('anim') || !video.muted); }  // con «reducir movimiento», solo si ya la activaron
+  function reproducir() { var r = video.play(); if (r && r.catch) r.catch(function () {}); }  // si el celular no deja (ahorro de batería), queda el botón ▶
+  function marcar() {
+    var suena = !video.muted && !video.paused;
+    botonSonido.setAttribute('aria-pressed', suena ? 'true' : 'false');
+    botonSonido.classList.toggle('sonando', suena);
+    marco.classList.toggle('pausado', video.paused);
   }
-  function arrancar() { if (!bucle) { bucle = true; requestAnimationFrame(paso); } }
-  function paso(ahora) {
-    var t = video.currentTime, dentro = !!(peliST && peliST.isActive);  // isActive empieza sin definir
-    if (!video.paused && t >= hasta) { video.pause(); paradoDesde = ahora; }
-    // entra suave y baja antes de cortar; en iPhone el volumen no se puede cambiar y el corte es directo
-    vol += (Math.max(0, Math.min(1, (hasta - t) / .5, (t - entrada) / .25)) - vol) * .25;
-    if (!video.muted) video.volume = Math.max(0, Math.min(1, vol));
-    mostrarCapitulo(capDe(t), t);
-    aviso.classList.toggle('visible', dentro && video.paused && meta < DESDE.length - 1 && ahora - paradoDesde > 700);
-    if (!dentro && video.paused) { bucle = false; aviso.classList.remove('visible'); return; }
-    requestAnimationFrame(paso);
-  }
-  function marcarSonido() {
-    botonSonido.setAttribute('aria-pressed', video.muted ? 'false' : 'true');
-    botonSonido.classList.toggle('sonando', !video.muted && !video.paused);
-  }
-  botonSonido.addEventListener('click', function () {
-    video.muted = !video.muted;
-    if (!video.muted && video.paused) {  // play() dentro del toque desbloquea el sonido en el celular
-      var r = video.play(); if (r && r.then) r.then(function () { if (!(peliST && peliST.isActive) || video.currentTime >= hasta) video.pause(); }, function () {});
-    }
-    marcarSonido();
-  });
-  ['play', 'pause', 'volumechange'].forEach(function (e) { video.addEventListener(e, marcarSonido); });
-  document.addEventListener('visibilitychange', function () { if (document.hidden) video.pause(); });
-  mostrarCapitulo(0, 0);
+  function sonar() { laPausaron = false; video.muted = false; if (video.paused) reproducir(); marcar(); }  // play() dentro del toque desbloquea el sonido en el celular
+  function tocarVideo() { if (video.paused || video.muted) sonar(); else { laPausaron = true; video.pause(); } }  // 1.er toque: sonido; 2.º: pausa
+  botonSonido.addEventListener('click', function () { if (video.paused || video.muted) sonar(); else { video.muted = true; marcar(); } });
+  marco.addEventListener('click', tocarVideo);
+  marco.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tocarVideo(); } });
+  ['play', 'pause', 'volumechange'].forEach(function (e) { video.addEventListener(e, marcar); });
+  video.addEventListener('play', function () { requestAnimationFrame(paso); });
+  new IntersectionObserver(function (e) {
+    aLaVista = e[0].isIntersecting;
+    if (!aLaVista) video.pause(); else if (puedeSolo()) reproducir();
+  }, { threshold: .6 }).observe(video);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) video.pause(); else if (aLaVista && puedeSolo()) reproducir(); });
+  mostrarCapitulo(0, 0); marcar();
 
   /* ---------- Movimiento (solo si no pidieron reducirlo) ---------- */
   var mm = gsap.matchMedia();
@@ -141,12 +126,6 @@
       });
     }
 
-    /* Película: la escena queda fija y cada tramo del recorrido es un capítulo (efecto estrella) */
-    peliST = ScrollTrigger.create({
-      trigger: '#peli-escena', start: 'top top', end: function () { return '+=' + Math.round(innerHeight * (ancho ? 3.2 : 2.8)); }, pin: true, invalidateOnRefresh: true,
-      onUpdate: function (st) { irA(Math.min(4, Math.floor(st.progress * 5))); },
-      onToggle: function (st) { if (st.isActive) irA(Math.min(4, Math.floor(st.progress * 5))); else { video.pause(); meta = -1; } arrancar(); }
-    });
     // la película (1,2 MB) se descarga cuando la persona empieza a bajar, no al abrir la página (datos móviles)
     ScrollTrigger.create({ trigger: '#hero', start: 'top+=15% top', once: true, onEnter: function () { video.preload = 'auto'; } });
 
@@ -249,7 +228,16 @@
     colgante.addEventListener('click', tocar);
     limpiar.push(function () { colgante.removeEventListener('click', tocar); });
 
-    return function () { peliST = null; video.pause(); limpiar.forEach(function (f) { f(); }); };
+    return function () { limpiar.forEach(function (f) { f(); }); };
+  });
+
+  /* Precio: el dije se voltea cada vez que lo tocan (con «reducir movimiento», cambia de cara sin girar) */
+  var vueltas = 0;
+  $('#voltear-precio').addEventListener('click', function () {
+    var anim = raiz.classList.contains('anim');
+    vueltas++;
+    gsap.to('.precio-placa', { rotationY: vueltas * 180, duration: anim ? .9 : 0, ease: 'back.out(1.4)', overwrite: 'auto' });
+    if (anim) gsap.fromTo(this, { scale: .94 }, { scale: 1, duration: .5, ease: 'back.out(3)', overwrite: 'auto' });
   });
 
   /* Preguntas: la respuesta aparece suave al abrir */
