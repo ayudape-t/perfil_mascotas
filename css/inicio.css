@@ -254,6 +254,13 @@ a { color: inherit; }
 @media (min-width: 1020px) { .bento { grid-template-columns: repeat(3, 1fr); } .b-grande { grid-column: span 2; grid-row: span 2; grid-template-columns: 1fr; } }
 
 /* ---------- Precio ---------- */
+.llega { background: var(--papel); padding: 88px 0 92px; }
+.llega-in { display: grid; gap: 28px; align-items: center; }
+.llega-foto { margin: 0; max-width: 520px; }
+.llega-foto img { display: block; width: 100%; height: auto; border-radius: 26px; box-shadow: 0 26px 50px -30px rgba(59,36,32,.6); }
+.llega-foto figcaption { margin-top: 10px; font-size: 14px; color: var(--suave); }
+.llega-txt { margin: 16px 0 0; max-width: 30ch; font-size: clamp(18px, 2.2vw, 22px); color: var(--suave); }
+@media (min-width: 900px) { .llega-in { grid-template-columns: 1fr 1fr; gap: 64px; } .llega-foto { justify-self: end; } }
 .precio { position: relative; overflow: hidden; background: var(--noche); color: var(--crema); padding: 0; }
 .precio-in { display: grid; gap: 30px; align-items: center; padding: 84px 0 90px; }
 .precio-placa-wrap { position: relative; display: grid; place-items: center; padding-top: 18px; --d: min(62vw, 340px); }
