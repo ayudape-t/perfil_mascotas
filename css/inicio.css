@@ -260,6 +260,9 @@ a { color: inherit; }
 .llega-foto img { display: block; width: 100%; height: auto; border-radius: 26px; box-shadow: 0 26px 50px -30px rgba(59,36,32,.6); }
 .llega-foto figcaption { margin-top: 10px; font-size: 14px; color: var(--suave); }
 .llega-txt { margin: 16px 0 0; max-width: 30ch; font-size: clamp(18px, 2.2vw, 22px); color: var(--suave); }
+.llega-lista { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 12px; font-size: 18px; color: var(--tinta); }
+.llega-lista li { display: flex; gap: 12px; align-items: flex-start; }
+.llega-lista i { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(127,154,62,.18); color: #5d7428; font-size: 13px; margin-top: 1px; }
 @media (min-width: 900px) { .llega-in { grid-template-columns: 1fr 1fr; gap: 64px; } .llega-foto { justify-self: end; } }
 .precio { position: relative; overflow: hidden; background: var(--noche); color: var(--crema); padding: 0; }
 .precio-in { display: grid; gap: 30px; align-items: center; padding: 84px 0 90px; }
