@@ -36,10 +36,11 @@ const parametros = new URLSearchParams(window.location.search);
 const atajoCanal = parametros.get('canal') === '1';
 const desdeCanal = atajoCanal || parametros.get('src') === 'canal';
 const desdeSoporte = parametros.get('src') === 'soporte';   // el panel de soporte abre el perfil para mirarlo, no es un escaneo
+const desdeTarjeta = parametros.get('src') === 'tarjeta';   // QR de la tarjeta de billetera: la abre su familia o quien la cuida, no es un escaneo de la placa
 // Atajo del dueño (entrar=1): «Mis mascotas» del panel, /mascotas del bot o una sesión que venció. Abre directo la ventana
 // del PIN y tampoco cuenta como escaneo (no avisa a Telegram ni pide la ubicación)
 const entrarDueno = parametros.get('entrar') === '1';
-const noEsEscaneo = desdeCanal || entrarDueno || desdeSoporte;
+const noEsEscaneo = desdeCanal || entrarDueno || desdeSoporte || desdeTarjeta;
 const soloDigitos = v => String(v || '').replace(/\D/g, '');
 const fmtPeso = w => w ? (/kg/i.test(w) ? String(w) : `${w} kg`) : '';
 const fmtTel = p => {
