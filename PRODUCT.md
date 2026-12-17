@@ -27,7 +27,7 @@ Kutimuy es una placa con código QR y chip NFC para el collar que abre el perfil
 ## Operating Context
 
 - Venta presencial (casa por casa, dueño a dueño, parques, ferias, veterinarias) en Huánuco y también envíos a otras ciudades del Perú; pedidos y consultas por WhatsApp de soporte (+51 921 512 933).
-- La placa viene con una tarjeta con su código de activación; el dueño activa la placa en su celular con ese código y crea un PIN de 4 dígitos.
+- La placa viene con una carta de bienvenida con su código de activación (secreto: se guarda en casa) y una tarjeta de billetera con el QR de su ficha (pública: se puede prestar a quien cuida a la mascota; abrirla desde ahí no cuenta como escaneo). El dueño activa la placa en su celular con ese código y crea un PIN de 4 dígitos.
 - App instalable «Mis mascotas» (app.html) y portal de veterinarias (veterinaria.html).
 
 ## Capabilities and Constraints

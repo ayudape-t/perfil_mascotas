@@ -893,7 +893,7 @@ async function publicarCanal() {
 // PIN DEL DUEÑO
 // ==========================================
 // El PIN solo ya no abre el panel: el servidor da una sesión (12 h) si este celular es del dueño (lo activó o ya se
-// verificó). En un celular nuevo pide además el código que llega por Telegram, el de la tarjeta de la placa o uno de
+// verificó). En un celular nuevo pide además el código que llega por Telegram, el de la carta de bienvenida o uno de
 // soporte. Un PIN fácil de adivinar se cambia antes de entrar. En el navegador solo quedan tokens, nunca el PIN.
 let accesoPendiente = null;   // { acceso, telegram, tarjeta } mientras se espera la 2.ª prueba
 let sesionPendiente = null;   // sesión con PIN fácil: solo sirve para cambiarlo
@@ -985,11 +985,11 @@ async function validarPINModal() {
 function mostrarPasoCodigo() {
   const a = accesoPendiente;
   const texto = a.telegram && a.tarjeta
-    ? 'Este celular aún no está registrado como tuyo. Escribe el código que te enviamos por Telegram o el código de activación de la tarjeta de tu placa.'
+    ? 'Este celular aún no está registrado como tuyo. Escribe el código que te enviamos por Telegram o el código de activación de tu carta de bienvenida.'
     : a.telegram
       ? 'Este celular aún no está registrado como tuyo. Escribe el código de 6 dígitos que te enviamos por Telegram.'
       : a.tarjeta
-        ? 'Este celular aún no está registrado como tuyo. Escribe el código de activación de la tarjeta de tu placa (ej. NAF3-NU2K).'
+        ? 'Este celular aún no está registrado como tuyo. Escribe el código de activación de tu carta de bienvenida (ej. NAF3-NU2K).'
         : 'Este celular aún no está registrado como tuyo. Escríbenos por WhatsApp y te daremos un código para confirmar que eres el dueño.';
   pasoPIN(2, 'Confirma que eres el dueño', texto, 'fa-shield-halved');
   $('pin-soporte').href = 'https://wa.me/51921512933?text=' + encodeURIComponent(
