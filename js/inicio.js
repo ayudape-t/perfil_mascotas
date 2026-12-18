@@ -13,13 +13,15 @@
   gsap.registerPlugin(ScrollTrigger, SplitText);
   ScrollTrigger.config({ ignoreMobileResize: true });
 
-  /* Navbar: se oculta al bajar y reaparece al subir */
-  var nav = $('#nav'), yPrev = 0;
+  /* Navbar. Celular: solo al inicio; después manda la barra de pedido de abajo (si no, al soltar el dedo
+     el menú volvía, tapaba la barra y no se podía tocar). Computadora: se oculta al bajar y reaparece al subir. */
+  var nav = $('#nav'), yPrev = 0, ancho = matchMedia('(min-width: 900px)');
   addEventListener('scroll', function () {
     var y = scrollY;
     nav.classList.toggle('solida', y > 30);
-    nav.classList.toggle('oculta', y > yPrev + 2 && y > 160);
-    if (y < yPrev - 2) nav.classList.remove('oculta');
+    if (!ancho.matches) nav.classList.toggle('oculta', y > 160);
+    else if (y > yPrev + 2 && y > 160) nav.classList.add('oculta');
+    else if (y < yPrev - 2) nav.classList.remove('oculta');
     yPrev = y;
   }, { passive: true });
 
